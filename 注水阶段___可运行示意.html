@@ -15,6 +15,7 @@ svg text{font-family:inherit}
 .gray{color:#8a8d93}
 .card{background:#1c1c1e;border-radius:16px}
 .bt{position:absolute;border:0;font:inherit;cursor:pointer}
+#stp,#hint{z-index:20}
 #stp{left:640px;top:54px;display:flex;gap:6px}
 #stp span{font-size:13px;padding:4px 9px;border-radius:12px;border:1px solid #3a3c42;color:#8e9298;white-space:nowrap}
 #stp span.on{background:#1d2f55;border-color:#6aa5ff;color:#e3eeff}
@@ -60,10 +61,10 @@ body.idle .seg{cursor:pointer}
 body.idle .tr{cursor:pointer}
 .adv{position:absolute;top:-22px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#6aa5ff;color:#001;display:flex;align-items:center;justify-content:center;z-index:9}
 /* tooltip */
-#tip{display:none;width:290px;background:#1c1c1e;border-radius:16px;padding:14px 16px;box-sizing:border-box;font-size:17px;z-index:9;box-shadow:0 8px 30px #000a;pointer-events:none}
-#tip .r{display:flex;align-items:center;justify-content:space-between;padding:5px 0}
-#tip .r i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px}
-#tip .rl{background:#10213f;border-left:3px solid #6aa5ff;padding:6px 10px;margin-bottom:8px;border-radius:4px}
+#tip,#ztip{display:none;width:290px;background:#1c1c1e;border-radius:16px;padding:14px 16px;box-sizing:border-box;font-size:17px;z-index:9;box-shadow:0 8px 30px #000a;pointer-events:none}
+#tip .r,#ztip .r{display:flex;align-items:center;justify-content:space-between;padding:5px 0}
+#tip .r i,#ztip .r i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px}
+#tip .rl,#ztip .rl{background:#10213f;border-left:3px solid #6aa5ff;padding:6px 10px;margin-bottom:8px;border-radius:4px}
 .mt{position:absolute;top:1018px;width:140px;text-align:center}
 .mt i{display:block;width:16px;height:16px;border-radius:4px;margin:0 auto 14px}
 .mt b{display:block;font-size:24px;font-weight:500;margin-top:6px}
@@ -85,6 +86,13 @@ body.idle .tr{cursor:pointer}
 .db{position:absolute;width:200px;height:76px;border:0;border-radius:10px;background:#4096f7;color:#fff;font:inherit;font-size:28px;cursor:pointer}
 .seg .v{color:var(--c);margin-top:0;font-size:19px}
 .t-full .l,.fc .l{padding-left:30px}
+#zm{left:0;top:0;width:1920px;height:1200px;background:#000;display:none;z-index:15}
+@keyframes zfl{0%{opacity:0}12%{opacity:1}30%{opacity:.1}48%{opacity:1}66%{opacity:.1}84%{opacity:1}100%{opacity:0}}
+.zfl{animation:zfl 1.5s linear both}
+#zph{left:90px;top:136px;width:1770px;height:100px;clip-path:inset(-60px 0 -260px 0)}
+.zb{position:absolute;width:172px;height:86px;border:3px solid var(--c);border-radius:12px;background:none;color:var(--c);font:inherit;font-size:26px;cursor:pointer}
+.zb.t{border-style:dashed}.zb.off{opacity:.3}
+.zi{position:absolute;width:44px;height:44px;border:0;border-radius:10px;background:#1c1c1e;color:#e8e8ea;cursor:pointer;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body class="idle">
@@ -110,6 +118,7 @@ body.idle .tr{cursor:pointer}
 <svg id="sv1" class="a" style="left:0;top:0" width="1920" height="1000"></svg>
 <div id="ph" class="a"></div>
 <div id="tip" class="a"></div>
+<button id="zi" class="zi" aria-label="放大" style="left:1268px;top:150px;z-index:10"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
 
 <div class="a card" style="left:28px;top:992px;width:527px;height:166px"></div>
 <div class="a" style="left:28px;top:1038px;width:260px;text-align:center;font-size:26px">流速预浸高萃<div class="gray" style="font-size:18px;margin-top:10px">变压</div></div>
@@ -139,6 +148,26 @@ body.idle .tr{cursor:pointer}
 <div class="a" style="left:0;top:0;width:165px;height:166px;background:#b9d6f8;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);color:#10213f;font-size:44px;line-height:166px;text-align:center;padding-right:16px;box-sizing:border-box">M</div>
 <button id="go" class="bt" style="left:165px;top:0;width:216px;height:166px;background:transparent;font-size:38px;color:#111;font-weight:600">Start</button></div>
 
+<div id="zm" class="a">
+<svg id="zsv" class="a" style="left:0;top:0" width="1920" height="1000"></svg>
+<div id="zph" class="a"></div>
+<div id="ztip" class="a" style="display:none;width:290px;background:#1c1c1e;border-radius:16px;padding:14px 16px;box-sizing:border-box;font-size:17px;z-index:9;box-shadow:0 8px 30px #000a;pointer-events:none"></div>
+<button id="zx" class="zi" aria-label="缩小" style="left:40px;top:44px;background:none"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 4l-6 6M14 5v5h5M4 20l6-6M10 19v-5H5"/></svg></button>
+<div class="a gray" style="left:120px;top:50px;font-size:24px;white-space:nowrap">122.6 °C &nbsp;&nbsp;&nbsp; 1.4 bar &nbsp;&nbsp;&nbsp; 92.6 °C</div>
+<button id="zsw" class="zi" aria-label="切换视图" style="left:1620px;top:48px;background:none"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></svg></button>
+<button id="zo" class="zi" aria-label="缩小折线区" style="left:1250px;top:48px;background:none;font-size:34px">−</button>
+<button id="zp" class="zi" aria-label="放大折线区" style="left:1304px;top:48px;background:none;font-size:34px">+</button>
+<button id="zr1" class="zi" style="left:1358px;top:48px;width:76px;background:none;font-size:20px">还原</button>
+<div id="zwl" class="a gray" style="left:1446px;top:58px;width:170px;font-size:20px;white-space:nowrap"></div>
+<div class="a gray" style="left:1250px;top:104px;width:620px;font-size:14px;text-align:left">滚轮或 +/− 缩放，拖动平移；白条为可见范围；点阶段还原并闪烁</div>
+<button id="zgo" class="bt" style="left:1698px;top:38px;width:192px;height:56px;border-radius:28px;background:#3d95ff;color:#fff;font-size:24px">Start</button>
+<div class="a card" style="left:28px;top:920px;width:527px;height:240px"></div>
+<div class="a" style="left:28px;top:990px;width:260px;text-align:center;font-size:26px">流速预浸高萃<div class="gray" style="font-size:18px;margin-top:10px">变压</div></div>
+<div class="a" style="left:291px;top:1010px;width:1px;height:100px;background:#3a3c42"></div>
+<div class="a" style="left:292px;top:985px;width:262px;text-align:center;font-size:56px;font-weight:600"><span id="ztm">0</span><div class="gray" style="font-size:22px;font-weight:400">s</div></div>
+<div class="a card" style="left:575px;top:920px;width:1315px;height:240px"></div>
+<div id="zbr" class="a" style="left:0;top:0"></div>
+</div>
 <!-- 高级设置 -->
 <div id="dlg" class="a" style="left:0;top:0;width:1920px;height:1200px;background:rgba(0,0,0,.65);display:none;z-index:50">
 <div class="a" style="left:440px;top:200px;width:1040px;height:760px;background:#262626;border-radius:40px;overflow:hidden;border:1px solid #444">
@@ -159,7 +188,7 @@ body.idle .tr{cursor:pointer}
 </div></div>
 
 <script>
-const X0=100,XW=1162,DT=.1;
+let X0=100,XW=1162;const DT=.1;let Z=false,ZV=0,ZS={},ZW=[0,1],WA=0,WS=1,ZD=null,ZMV=false,ZF=null;
 const $=id=>document.getElementById(id);
 const TN={flow:'流速优先',press:'压力优先'};
 const TRL={fast:['ʃ','极速'],slow:['⁄','顺滑']};
@@ -179,7 +208,7 @@ function preset(n){
 }
 let PHASES=preset(3),AX=0,YM3=120,S;
 const total=()=>PHASES.reduce((a,p)=>a+p.dur,0);
-const X=t=>X0+t/AX*XW;
+const X=t=>X0+(t-WA)/WS*XW;
 // 竖线所在位置直接读取的 x 轴刻度，浮层取整数显示；示意页 x 轴为时间，故等于秒数取整
 const axisVal=t=>t;
 const Y1=v=>412-v/12*182,Y2=v=>675-v/12*187,Y3=v=>945-v/YM3*185;
@@ -219,7 +248,7 @@ function phasesHTML(){
   const ck=reached&&pg>=99&&!(S.mode==='run'&&i===S.cur);
   const pop=(S.mode==='run'&&i===S.cur)||(S.mode==='stop'&&S.sel===i);
   const num=`<i class="n ${ck?'ck':''}">${ck?'✓':i+1}</i>`;
-  h+=`<div class="seg ${P.type} ${c} t-${tier}${pop?' pop':''}${left+250>XW?' r':''}" data-i="${i}" style="left:${left}px;width:${w}px"><div class="cp">${num}<div class="cv">${tgt(P)}</div></div><div class="fc"><div class="hd">${num}<span class="v">${P.dur}s ${tgt(P)}</span>${P.name?`<span class="nm">${esc(P.name)}</span>`:''}</div><div class="l">${limTxt(P)||'&nbsp;'}</div></div><div class="pg"><u style="width:${pg}%"></u></div></div>`;
+  h+=`<div class="seg ${P.type} ${c} t-${tier}${pop?' pop':''}${left+250>XW?' r':''}" data-i="${i}" style="left:${left}px;width:${w}px${left<0&&tier==='full'?';padding-left:'+Math.max(12,Math.min(w-140,12-left))+'px':''}"><div class="cp">${num}<div class="cv">${tgt(P)}</div></div><div class="fc"><div class="hd">${num}<span class="v">${P.dur}s ${tgt(P)}</span>${P.name?`<span class="nm">${esc(P.name)}</span>`:''}</div><div class="l">${limTxt(P)||'&nbsp;'}</div></div><div class="pg"><u style="width:${pg}%"></u></div></div>`;
   if(P.trans){const t=TRL[P.trans];
    ch+=`<span class="tr ${reached?(fl&&S.flash===i?'now':'hit'):''}${i===0?' f':''}" data-i="${i}" style="left:${left}px">${reached?'✓':''}${t[0]}${w<120?'':' '+t[1]}</span>`}
  });
@@ -238,13 +267,13 @@ function grid(){
  $('sv0').innerHTML=s;
 }
 
-function dash(Yf,vals){
+function dash(Yf,vals,col){
  const b=bounds();let d='',prev=false;
  vals.forEach((v,i)=>{
   if(v==null){prev=false;return}
   const s=b[i][0],e=b[i][1];
   d+=prev?`V${Yf(v)}`:`M${X(s)} ${Yf(0)}V${Yf(v)}`;d+=`H${X(e)}`;prev=true});
- return `<path d="${d}" fill="none" stroke="${Yf===Y1?'#5b9cf5':'#e8918a'}" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>`;
+ return `<path d="${d}" fill="none" stroke="${col||(Yf===Y1?'#5b9cf5':'#e8918a')}" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>`;
 }
 function draw(){
  const b=bounds(),p=S.pts,n=p.length;let s='';
@@ -272,6 +301,7 @@ function readout(){
   const r=(c,n,v)=>`<div class="r"><span><i style="background:${c}"></i>${n}</span><span>${v}</span></div>`;
   tip.innerHTML=`<div class="gray" style="font-size:14px;margin-bottom:8px">注水规则 · 当前悬停段</div><div class="rl">${i+1}${P.name?' · '+esc(P.name):''}<br><span style="font-size:14px;color:#aab">${P.dur}s ${tgt(P)}${limTxt(P)?' · '+limTxt(P):''}</span></div><div style="font-size:21px;margin:6px 0">${S.ct.toFixed(1)}s <span style="color:#8a8d93">(${Math.round(axisVal(S.ct))})</span></div>${r('#5b9cf5','压力',q.p.toFixed(1))}${r('#e8918a','流速',q.f.toFixed(1))}${r('#a8e08a','液速',q.l.toFixed(1))}${r('#f5e61b','流量',q.v.toFixed(1))}${r('#d8d0ee','液重',q.w.toFixed(1))}`;
  }else tip.style.display='none';
+ zr();
 }
 const HINT={idle:'静态：点任意阶段，在「高级设置」里设置变换方式与限制；点右下 Start 运行。',run:'运行中：到时自动切段，当前段保持完整显示，其余段按宽度精简。',stop:'已停止：点任一段分镜，或在曲线上移动，回看该段数据。'};
 function stepper(){
@@ -279,9 +309,9 @@ function stepper(){
  [...$('stp').children].forEach((e,i)=>e.className=on[i]?'on':'');
  $('hint').textContent=HINT[S.mode];document.body.classList.toggle('idle',S.mode==='idle');
 }
-function btns(){$('go').textContent=S.mode==='run'?'Stop':'Start'}
-function full(){$('ph').innerHTML=phasesHTML();draw();readout();stepper()}
-function setPhases(n){PHASES=preset(n);AX=total();YM3=AX>40?300:120;reset();grid();btns();full();[...$('pc').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
+function btns(){$('go').textContent=$('zgo').textContent=S.mode==='run'?'Stop':'Start'}
+function full(){$('ph').innerHTML=phasesHTML();draw();if(Z)zfull();readout();stepper()}
+function setPhases(n){PHASES=preset(n);AX=total();WA=0;WS=AX;ZW=[0,AX];YM3=AX>40?300:120;reset();grid();btns();full();[...$('pc').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
 
 $('go').onclick=()=>{if(S.mode==='run')stop();else{reset();S.mode='run';btns();full()}};
 $('pc').onclick=e=>{const n=+e.target.dataset.n;if(n)setPhases(n)};
@@ -309,12 +339,13 @@ $('dok').onclick=()=>{
  $('dlg').style.display='none';full();
 };
 
-$('ph').onclick=e=>{
+const phClick=z=>e=>{
  const g=e.target.closest('[data-i]');if(!g)return;const i=+g.dataset.i;
- if(S.mode==='idle'){openDlg(i);return}
- if(S.mode!=='stop'||i>S.cur)return;
+ if(z){if(ZW[1]-ZW[0]<AX-.01){ZF={i,t0:performance.now()};setTimeout(()=>Z&&zdraw(),1600)}ZW=[0,AX]}if(S.mode==='idle'){z?full():openDlg(i);return}
+ if(S.mode!=='stop'||i>S.cur){if(z)full();return}
  S.sel=i;S.ct=Math.min(S.t,bounds()[i][0]+.05);full();
 };
+$('ph').onclick=phClick(0);$('zph').onclick=phClick(1);
 function scrub(e){
  if(S.mode!=='stop')return;
  const r=$('sv1').getBoundingClientRect(),k=r.width/1920,x=(e.clientX-r.left)/k,y=(e.clientY-r.top)/k;
@@ -332,6 +363,55 @@ function loop(now){
  if(S.mode==='run'){S.acc+=dt*speed();while(S.acc>=DT&&S.mode==='run'){S.acc-=DT;step()}if(S.mode==='run')full()}
  requestAnimationFrame(loop);
 }
+/* 放大页：同一套阶段条 + 合并图 */
+const geo=(a,w,fn,win)=>{win=win||ZW;const o=[X0,XW,WA,WS];X0=a;XW=w;WA=win[0];WS=win[1]-win[0];try{return fn()}finally{[X0,XW,WA,WS]=o}};
+const ZK=[['p','压力','#5b9cf5'],['f','流速','#e8918a'],['l','液速','#a8e08a'],['v','流量','#f5e61b'],['w','液重','#d8d0ee']];
+function zfull(){const zm=ZW[1]-ZW[0]<AX-.01;$('zph').innerHTML=geo(90,1770,phasesHTML,[0,AX])+(zm?`<div class="a" style="left:${ZW[0]/AX*1770}px;width:${(ZW[1]-ZW[0])/AX*1770}px;top:86px;height:6px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff8;pointer-events:none"></div>`:'');zdraw();$('zwl').textContent=ZW[1]-ZW[0]<AX-.01?'显示 '+ZW[0].toFixed(0)+'–'+ZW[1].toFixed(0)+'s':'全程'}
+function zdraw(){geo(90,1770,()=>{
+ const b=bounds(),p=S.pts,n=p.length,Y=v=>810-v/12*560,k=12/YM3,sc={p:1,f:1,l:1,v:k,w:k};let s='';
+ const T=(x,y,t,a)=>`<text x="${x}" y="${y}" fill="#6f7278" font-size="15" text-anchor="${a||'end'}">${t}</text>`;
+ for(let v=0;v<=12;v+=2)s+=`<line x1="90" x2="1860" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d1d1f"/>`+T(70,Y(v)+5,v+'.0');
+ const sp=WS,st=sp>40?10:sp>16?5:sp>8?2:1;for(let t=Math.ceil(WA/st)*st;t<=WA+WS+.01;t+=st)s+=T(X(t),838,t,'middle');s+=T(1872,814,'(s)','start');s+='<defs><clipPath id="zc"><rect x="90" y="130" width="1770" height="690"/></clipPath></defs><g clip-path="url(#zc)">';
+ const pl=q=>p.map((o,i)=>(i?'L':'M')+X(o.t).toFixed(1)+' '+Y(o[q]*sc[q]).toFixed(1)).join('');
+ const on=q=>ZS[q+'a']!==false&&n>1;
+ [['w','rgba(216,208,238,.15)'],['v','rgba(245,230,27,.15)'],['l','rgba(168,224,138,.15)'],['f','rgba(232,145,138,.18)'],['p','rgba(91,156,245,.25)']].forEach(([q,fl])=>{if(on(q)){const c=ZK.find(z=>z[0]===q)[2];s+=`<path d="${pl(q)}L${X(p[n-1].t).toFixed(1)} ${Y(0)}L90 ${Y(0)}Z" fill="${fl}"/><path d="${pl(q)}" fill="none" stroke="${c}" stroke-width="${q==='p'?4:3}" stroke-linejoin="round"/>`}});
+ if(ZS.pt!==false)s+=dash(Y,PHASES.map(P=>P.type==='press'?P.val:null),'#5b9cf5');
+ if(ZS.ft!==false)s+=dash(Y,PHASES.map(P=>P.type==='flow'?P.val:(P.lim.on?P.lim.val:null)),'#e8918a');
+ for(let i=1;i<PHASES.length;i++)s+=`<line x1="${X(b[i][0])}" x2="${X(b[i][0])}" y1="136" y2="810" stroke="#6b6e75" stroke-dasharray="6 5" opacity="${PHASES.length>8?.45:1}"/>`;
+ if(S.mode==='stop'&&S.sel!=null)s+=`<rect x="${X(b[S.sel][0])}" y="250" width="${X(b[S.sel][1])-X(b[S.sel][0])}" height="560" fill="rgba(255,255,255,.07)"/>`;
+ if(ZF&&performance.now()-ZF.t0<1500){const a=X(b[ZF.i][0]),c=X(b[ZF.i][1]);s+=`<rect class="zfl" x="${a}" y="250" width="${c-a}" height="560" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3" style="animation-delay:-${(performance.now()-ZF.t0)/1000}s"/>`}
+ if(S.mode!=='idle')s+=`<line x1="${X(S.ct)}" x2="${X(S.ct)}" y1="250" y2="810" stroke="#fff" stroke-width="1.5"/>`;
+ $('zsv').innerHTML=s+'</g>'})}
+function zbottom(){let h='';
+ if(ZV===0){h+='<div class="a" style="left:660px;top:972px;font-size:26px;white-space:nowrap">实际</div><div class="a" style="left:660px;top:1076px;font-size:26px;white-space:nowrap">目标</div>';
+  ZK.forEach((z,i)=>['a','t'].forEach((r,j)=>{h+=`<button class="zb ${r==='t'?'t':''} ${ZS[z[0]+r]===false?'off':''}" data-k="${z[0]}${r}" style="--c:${z[2]};left:${770+i*214}px;top:${944+j*104}px">${z[1]}</button>`}))}
+ else ZK.forEach((z,i)=>{h+=`<div class="mt" style="left:${640+i*232}px;top:985px"><i style="background:${z[2]}"></i><span>${z[1]}</span><b id="zm${i+1}">0</b><span>${['Bar','ml/s','g/s','ml','g'][i]}</span></div>`});
+ $('zbr').innerHTML=h;zr()}
+function zr(){if(!Z)return;
+ const q=S.pts[Math.min(S.pts.length-1,Math.round(S.ct/DT))];
+ ['p','f','l','v','w'].forEach((k,i)=>{const e=$('zm'+(i+1));if(e)e.textContent=q[k].toFixed(0)});
+ $('ztm').textContent=Math.round(S.ct);
+ const z=$('ztip');
+ if(S.mode==='stop'){z.style.cssText=`display:block;left:${Math.max(90,Math.min(geo(90,1770,()=>X(S.ct))+16,1860-300))}px;top:262px`;z.innerHTML=$('tip').innerHTML}else z.style.display='none'}
+$('zi').onclick=()=>{Z=true;$('zm').style.display='block';zbottom();full()};
+$('zx').onclick=()=>{Z=false;$('zm').style.display='none'};
+$('zsw').onclick=()=>{ZV^=1;zbottom()};
+$('zgo').onclick=()=>$('go').onclick();
+$('zbr').onclick=e=>{const k=e.target.dataset.k;if(!k)return;ZS[k]=ZS[k]===false;e.target.classList.toggle('off',ZS[k]===false);zdraw()};
+function zscrub(e){if(S.mode!=='stop')return;const r=$('zsv').getBoundingClientRect(),c=r.width/1920,x=(e.clientX-r.left)/c,y=(e.clientY-r.top)/c;
+ if(x<90||x>1860||y<250||y>810)return;S.ct=Math.round(Math.max(0,Math.min(S.t,ZW[0]+(x-90)/1770*(ZW[1]-ZW[0])))/DT)*DT;S.sel=phaseAt(S.ct);full()}
+const zcl=(a,b)=>{const sp=Math.min(AX,Math.max(3,b-a));a=Math.max(0,Math.min(a,AX-sp));ZW=[a,a+sp]};
+function zzoom(f,t){const sp=ZW[1]-ZW[0],n=sp/f,k=(t-ZW[0])/sp;zcl(t-k*n,t-k*n+n);full()}
+const zmid=()=>(ZW[0]+ZW[1])/2;
+$('zp').onclick=()=>zzoom(1.5,zmid());$('zo').onclick=()=>zzoom(1/1.5,zmid());$('zr1').onclick=()=>{ZW=[0,AX];full()};
+$('zsv').addEventListener('wheel',e=>{e.preventDefault();const r=$('zsv').getBoundingClientRect(),x=(e.clientX-r.left)/(r.width/1920);zzoom(e.deltaY<0?1.25:.8,ZW[0]+(Math.max(90,Math.min(1860,x))-90)/1770*(ZW[1]-ZW[0]))},{passive:false});
+$('zsv').addEventListener('mousedown',e=>{ZD={x:e.clientX,w:[...ZW]};ZMV=false});
+addEventListener('mouseup',()=>{ZD=null});
+$('zsv').addEventListener('mousemove',e=>{
+ if(ZD&&e.buttons&&ZD.w[1]-ZD.w[0]<AX-.01){const r=$('zsv').getBoundingClientRect(),dx=e.clientX-ZD.x;if(Math.abs(dx)>4)ZMV=true;if(ZMV){const d=dx/(r.width/1920)/1770*(ZD.w[1]-ZD.w[0]);zcl(ZD.w[0]-d,ZD.w[1]-d);full()}return}
+ zscrub(e)});
+$('zsv').addEventListener('click',e=>{if(!ZMV)zscrub(e)});
+$('zsv').addEventListener('touchmove',e=>zscrub(e.touches[0]));
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1200);$('st').style.transform=`scale(${s})`;$('box').style.width=1920*s+'px';$('box').style.height=1200*s+'px'}
 addEventListener('resize',fit);fit();setPhases(3);requestAnimationFrame(loop);
 </script>
