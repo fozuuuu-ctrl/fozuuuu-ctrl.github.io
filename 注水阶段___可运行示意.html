@@ -158,8 +158,8 @@ body.idle .tr{cursor:pointer}
 <button id="zo" class="zi" aria-label="缩小折线区" style="left:1250px;top:48px;background:none;font-size:34px">−</button>
 <button id="zp" class="zi" aria-label="放大折线区" style="left:1304px;top:48px;background:none;font-size:34px">+</button>
 <button id="zr1" class="zi" style="left:1358px;top:48px;width:76px;background:none;font-size:20px">还原</button>
-<div id="zwl" class="a gray" style="left:1446px;top:58px;width:170px;font-size:20px;white-space:nowrap"></div>
-<div class="a gray" style="left:1250px;top:104px;width:620px;font-size:14px;text-align:left">滚轮或 +/− 缩放，拖动平移；白条为可见范围；点阶段还原并闪烁</div>
+<div id="zwl" class="a gray" style="left:1446px;top:60px;width:174px;font-size:17px;white-space:nowrap"></div>
+<div class="a gray" style="left:1250px;top:104px;width:620px;font-size:14px;text-align:left">滚轮或 +/− 同时缩放横纵轴，拖动平移；白条为时间可见范围；点阶段还原并闪烁</div>
 <button id="zgo" class="bt" style="left:1698px;top:38px;width:192px;height:56px;border-radius:28px;background:#3d95ff;color:#fff;font-size:24px">Start</button>
 <div class="a card" style="left:28px;top:920px;width:527px;height:240px"></div>
 <div class="a" style="left:28px;top:990px;width:260px;text-align:center;font-size:26px">流速预浸高萃<div class="gray" style="font-size:18px;margin-top:10px">变压</div></div>
@@ -188,7 +188,7 @@ body.idle .tr{cursor:pointer}
 </div></div>
 
 <script>
-let X0=100,XW=1162;const DT=.1;let Z=false,ZV=0,ZS={},ZW=[0,1],WA=0,WS=1,ZD=null,ZMV=false,ZF=null;
+let X0=100,XW=1162;const DT=.1;let Z=false,ZV=0,ZS={},ZW=[0,1],WA=0,WS=1,ZD=null,ZMV=false,ZF=null,ZY=[0,12];
 const $=id=>document.getElementById(id);
 const TN={flow:'流速优先',press:'压力优先'};
 const TRL={fast:['ʃ','极速'],slow:['⁄','顺滑']};
@@ -311,7 +311,7 @@ function stepper(){
 }
 function btns(){$('go').textContent=$('zgo').textContent=S.mode==='run'?'Stop':'Start'}
 function full(){$('ph').innerHTML=phasesHTML();draw();if(Z)zfull();readout();stepper()}
-function setPhases(n){PHASES=preset(n);AX=total();WA=0;WS=AX;ZW=[0,AX];YM3=AX>40?300:120;reset();grid();btns();full();[...$('pc').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
+function setPhases(n){PHASES=preset(n);AX=total();WA=0;WS=AX;ZW=[0,AX];ZY=[0,12];YM3=AX>40?300:120;reset();grid();btns();full();[...$('pc').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
 
 $('go').onclick=()=>{if(S.mode==='run')stop();else{reset();S.mode='run';btns();full()}};
 $('pc').onclick=e=>{const n=+e.target.dataset.n;if(n)setPhases(n)};
@@ -341,7 +341,7 @@ $('dok').onclick=()=>{
 
 const phClick=z=>e=>{
  const g=e.target.closest('[data-i]');if(!g)return;const i=+g.dataset.i;
- if(z){if(ZW[1]-ZW[0]<AX-.01){ZF={i,t0:performance.now()};setTimeout(()=>Z&&zdraw(),1600)}ZW=[0,AX]}if(S.mode==='idle'){z?full():openDlg(i);return}
+ if(z){if(zz()){ZF={i,t0:performance.now()};setTimeout(()=>Z&&zdraw(),1600)}ZW=[0,AX];ZY=[0,12]}if(S.mode==='idle'){z?full():openDlg(i);return}
  if(S.mode!=='stop'||i>S.cur){if(z)full();return}
  S.sel=i;S.ct=Math.min(S.t,bounds()[i][0]+.05);full();
 };
@@ -366,11 +366,11 @@ function loop(now){
 /* 放大页：同一套阶段条 + 合并图 */
 const geo=(a,w,fn,win)=>{win=win||ZW;const o=[X0,XW,WA,WS];X0=a;XW=w;WA=win[0];WS=win[1]-win[0];try{return fn()}finally{[X0,XW,WA,WS]=o}};
 const ZK=[['p','压力','#5b9cf5'],['f','流速','#e8918a'],['l','液速','#a8e08a'],['v','流量','#f5e61b'],['w','液重','#d8d0ee']];
-function zfull(){const zm=ZW[1]-ZW[0]<AX-.01;$('zph').innerHTML=geo(90,1770,phasesHTML,[0,AX])+(zm?`<div class="a" style="left:${ZW[0]/AX*1770}px;width:${(ZW[1]-ZW[0])/AX*1770}px;top:86px;height:6px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff8;pointer-events:none"></div>`:'');zdraw();$('zwl').textContent=ZW[1]-ZW[0]<AX-.01?'显示 '+ZW[0].toFixed(0)+'–'+ZW[1].toFixed(0)+'s':'全程'}
+function zfull(){const zm=ZW[1]-ZW[0]<AX-.01;$('zph').innerHTML=geo(90,1770,phasesHTML,[0,AX])+(zm?`<div class="a" style="left:${ZW[0]/AX*1770}px;width:${(ZW[1]-ZW[0])/AX*1770}px;top:86px;height:6px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff8;pointer-events:none"></div>`:'');zdraw();$('zwl').textContent=zz()?ZW[0].toFixed(0)+'–'+ZW[1].toFixed(0)+'s ｜ '+ZY[0].toFixed(1)+'–'+ZY[1].toFixed(1):'全程'}
 function zdraw(){geo(90,1770,()=>{
- const b=bounds(),p=S.pts,n=p.length,Y=v=>810-v/12*560,k=12/YM3,sc={p:1,f:1,l:1,v:k,w:k};let s='';
+ const b=bounds(),p=S.pts,n=p.length,Y=v=>810-(v-ZY[0])/(ZY[1]-ZY[0])*560,k=12/YM3,sc={p:1,f:1,l:1,v:k,w:k};let s='';
  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" fill="#6f7278" font-size="15" text-anchor="${a||'end'}">${t}</text>`;
- for(let v=0;v<=12;v+=2)s+=`<line x1="90" x2="1860" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d1d1f"/>`+T(70,Y(v)+5,v+'.0');
+ const ys=ZY[1]-ZY[0],yt=ys>8?2:ys>4?1:ys>2?.5:.25;for(let v=Math.ceil(ZY[0]/yt-1e-9)*yt;v<=ZY[1]+1e-9;v+=yt)s+=`<line x1="90" x2="1860" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d1d1f"/>`+T(70,Y(v)+5,v.toFixed(yt<.5?2:1));
  const sp=WS,st=sp>40?10:sp>16?5:sp>8?2:1;for(let t=Math.ceil(WA/st)*st;t<=WA+WS+.01;t+=st)s+=T(X(t),838,t,'middle');s+=T(1872,814,'(s)','start');s+='<defs><clipPath id="zc"><rect x="90" y="130" width="1770" height="690"/></clipPath></defs><g clip-path="url(#zc)">';
  const pl=q=>p.map((o,i)=>(i?'L':'M')+X(o.t).toFixed(1)+' '+Y(o[q]*sc[q]).toFixed(1)).join('');
  const on=q=>ZS[q+'a']!==false&&n>1;
@@ -401,14 +401,16 @@ $('zbr').onclick=e=>{const k=e.target.dataset.k;if(!k)return;ZS[k]=ZS[k]===false
 function zscrub(e){if(S.mode!=='stop')return;const r=$('zsv').getBoundingClientRect(),c=r.width/1920,x=(e.clientX-r.left)/c,y=(e.clientY-r.top)/c;
  if(x<90||x>1860||y<250||y>810)return;S.ct=Math.round(Math.max(0,Math.min(S.t,ZW[0]+(x-90)/1770*(ZW[1]-ZW[0])))/DT)*DT;S.sel=phaseAt(S.ct);full()}
 const zcl=(a,b)=>{const sp=Math.min(AX,Math.max(3,b-a));a=Math.max(0,Math.min(a,AX-sp));ZW=[a,a+sp]};
-function zzoom(f,t){const sp=ZW[1]-ZW[0],n=sp/f,k=(t-ZW[0])/sp;zcl(t-k*n,t-k*n+n);full()}
+const zcy=(a,b)=>{const sp=Math.min(12,Math.max(1.5,b-a));a=Math.max(0,Math.min(a,12-sp));ZY=[a,a+sp]};
+function zz(){return ZW[1]-ZW[0]<AX-.01||ZY[1]-ZY[0]<11.99}
+function zzoom(f,t,yv){const sp=ZW[1]-ZW[0],n=sp/f,k=(t-ZW[0])/sp;zcl(t-k*n,t-k*n+n);if(yv==null)yv=(ZY[0]+ZY[1])/2;const ys=ZY[1]-ZY[0],yn=ys/f,yk=(yv-ZY[0])/ys;zcy(yv-yk*yn,yv-yk*yn+yn);full()}
 const zmid=()=>(ZW[0]+ZW[1])/2;
-$('zp').onclick=()=>zzoom(1.5,zmid());$('zo').onclick=()=>zzoom(1/1.5,zmid());$('zr1').onclick=()=>{ZW=[0,AX];full()};
-$('zsv').addEventListener('wheel',e=>{e.preventDefault();const r=$('zsv').getBoundingClientRect(),x=(e.clientX-r.left)/(r.width/1920);zzoom(e.deltaY<0?1.25:.8,ZW[0]+(Math.max(90,Math.min(1860,x))-90)/1770*(ZW[1]-ZW[0]))},{passive:false});
-$('zsv').addEventListener('mousedown',e=>{ZD={x:e.clientX,w:[...ZW]};ZMV=false});
+$('zp').onclick=()=>zzoom(1.5,zmid());$('zo').onclick=()=>zzoom(1/1.5,zmid());$('zr1').onclick=()=>{ZW=[0,AX];ZY=[0,12];full()};
+$('zsv').addEventListener('wheel',e=>{e.preventDefault();const r=$('zsv').getBoundingClientRect(),c=r.width/1920,x=(e.clientX-r.left)/c,y=(e.clientY-r.top)/c;zzoom(e.deltaY<0?1.25:.8,ZW[0]+(Math.max(90,Math.min(1860,x))-90)/1770*(ZW[1]-ZW[0]),ZY[0]+(810-Math.max(250,Math.min(810,y)))/560*(ZY[1]-ZY[0]))},{passive:false});
+$('zsv').addEventListener('mousedown',e=>{ZD={x:e.clientX,y:e.clientY,w:[...ZW],yw:[...ZY],ok:zz()};ZMV=false});
 addEventListener('mouseup',()=>{ZD=null});
 $('zsv').addEventListener('mousemove',e=>{
- if(ZD&&e.buttons&&ZD.w[1]-ZD.w[0]<AX-.01){const r=$('zsv').getBoundingClientRect(),dx=e.clientX-ZD.x;if(Math.abs(dx)>4)ZMV=true;if(ZMV){const d=dx/(r.width/1920)/1770*(ZD.w[1]-ZD.w[0]);zcl(ZD.w[0]-d,ZD.w[1]-d);full()}return}
+ if(ZD&&e.buttons&&ZD.ok){const r=$('zsv').getBoundingClientRect(),c=r.width/1920,dx=e.clientX-ZD.x,dy=e.clientY-ZD.y;if(Math.abs(dx)>4||Math.abs(dy)>4)ZMV=true;if(ZMV){const d=dx/c/1770*(ZD.w[1]-ZD.w[0]),dv=dy/c/560*(ZD.yw[1]-ZD.yw[0]);zcl(ZD.w[0]-d,ZD.w[1]-d);zcy(ZD.yw[0]+dv,ZD.yw[1]+dv);full()}return}
  zscrub(e)});
 $('zsv').addEventListener('click',e=>{if(!ZMV)zscrub(e)});
 $('zsv').addEventListener('touchmove',e=>zscrub(e.touches[0]));
