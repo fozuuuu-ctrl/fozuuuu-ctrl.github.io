@@ -210,7 +210,7 @@ const TRL={fast:['ʃ','极速'],slow:['⁄','顺滑']};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const tgt=p=>p.type==='wait'?'':p.type==='flow'?p.val+'ml/s':p.val+'bar';
 const nn=i=>PHASES.slice(0,i).filter(x=>x.type!=='wait').length+1;
-const limTxt=p=>p.type!=='wait'&&p.lim.on?(p.type==='flow'?'压力 ≤'+p.lim.val+'bar':'流速 ≤'+p.lim.val+'ml/s'):'';
+const limTxt=p=>p.type!=='wait'&&p.lim.on?(p.type==='flow'?'≤'+p.lim.val+'bar':'≤'+p.lim.val+'ml/s'):'';
 
 function preset(n){
  if(n==='w')return[
@@ -234,7 +234,7 @@ function preset(n){
 let PHASES=preset(3),AX=0,YM3=120,S;
 let MX=false;
 const total=()=>PHASES.reduce((a,p)=>a+(MX?p.end.v:p.dur),0);
-const dtx=P=>P.type==='wait'?'等待 '+P.dur+'s':P.end&&P.end.u!=='s'?P.end.v+P.end.u:P.dur+'s';
+const dtx=P=>P.type==='wait'?P.dur+'s':P.end&&P.end.u!=='s'?P.end.v+P.end.u:P.dur+'s';
 function tk(t){if(!MX)return t;const b=bounds();let c=0;for(let i=0;i<PHASES.length;i++){const ev=PHASES[i].end.v,[a,e]=b[i];if(t<=e+1e-9||i===PHASES.length-1)return c+Math.max(0,t-a)/(e-a)*ev;c+=ev}return c}
 function tinv(x){if(!MX)return x;const b=bounds();let c=0;for(let i=0;i<PHASES.length;i++){const ev=PHASES[i].end.v,[a,e]=b[i];if(x<=c+ev||i===PHASES.length-1)return a+Math.max(0,Math.min(1,(x-c)/ev))*(e-a);c+=ev}return 0}
 const X=t=>X0+(tk(t)-WA)/WS*XW,XT=v=>X0+(v-WA)/WS*XW;
@@ -334,7 +334,7 @@ function readout(){
   const i=phaseAt(S.ct),P=PHASES[i],x=Math.min(X(S.ct)+16,X0+XW-300);
   tip.style.cssText=`display:block;left:${x}px;top:272px`;
   const r=(c,n,v)=>`<div class="r"><span><i style="background:${c}"></i>${n}</span><span>${v}</span></div>`;
-  tip.innerHTML=`<div class="gray" style="font-size:14px;margin-bottom:8px">注水规则 · 当前悬停段</div><div class="rl">${P.type==='wait'?'等待':nn(i)}${P.name?' · '+esc(P.name):''}<br><span style="font-size:14px;color:#aab">${dtx(P)} ${tgt(P)}${limTxt(P)?' · '+limTxt(P):''}</span></div><div style="font-size:21px;margin:6px 0">${S.ct.toFixed(1)}s <span style="color:#8a8d93">(${Math.round(axisVal(S.ct))})</span></div>${r('#5b9cf5','压力',q.p.toFixed(1))}${r('#e8918a','流速',q.f.toFixed(1))}${r('#a8e08a','液速',q.l.toFixed(1))}${r('#f5e61b','流量',q.v.toFixed(1))}${r('#d8d0ee','液重',q.w.toFixed(1))}`;
+  tip.innerHTML=`<div class="gray" style="font-size:14px;margin-bottom:8px">注水规则 · 当前悬停段</div><div class="rl">${P.type==='wait'?'等待':nn(i)}${P.name?' · '+esc(P.name):''}<br><span style="font-size:14px;color:#aab">${P.type==='wait'?P.dur+'s':dtx(P)} ${tgt(P)}${limTxt(P)?' · '+limTxt(P):''}</span></div><div style="font-size:21px;margin:6px 0">${S.ct.toFixed(1)}s <span style="color:#8a8d93">(${Math.round(axisVal(S.ct))})</span></div>${r('#5b9cf5','压力',q.p.toFixed(1))}${r('#e8918a','流速',q.f.toFixed(1))}${r('#a8e08a','液速',q.l.toFixed(1))}${r('#f5e61b','流量',q.v.toFixed(1))}${r('#d8d0ee','液重',q.w.toFixed(1))}`;
  }else tip.style.display='none';
  zr();
 }
