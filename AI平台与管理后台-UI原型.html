@@ -1,6 +1,4 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>萃取 AI 中枢 · 曲线管理后台</title><style>
   :root{
     --bg:#17130f;
     --bg-2:#1c1712;
@@ -268,12 +266,42 @@
   ::-webkit-scrollbar{ width:9px; height:9px; }
   ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:99px; }
   ::-webkit-scrollbar-track{ background:transparent; }
-</style>
 
-<div class="app" id="app">
+.module#flow h1{font-family:var(--display);font-size:28px;margin:0 0 6px}
+#flow .sub{color:var(--text-dim);margin:0 0 18px;max-width:70ch}
+#flow .card{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+#flow .scroll{overflow-x:auto}#flow table{width:100%;border-collapse:collapse}
+#flow th,#flow td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border-soft);vertical-align:top}
+#flow th{color:var(--text-dim);background:var(--panel-2);font-weight:500;white-space:nowrap}
+#flow button{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 14px;margin:0 6px 4px 0;cursor:pointer}
+#flow button.p{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+#flow button.s{padding:3px 9px}
+#flow .tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--sage-soft);color:var(--sage);white-space:nowrap}
+#flow .tag.w,#flow span.w{color:var(--warn)}#flow .tag.w{background:var(--warn-soft)}
+#flow .r{color:var(--danger)}#flow .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#flow .stat{min-width:160px}#flow .stat b{display:block;font:600 26px var(--display)}
+#flow label{display:block;margin:10px 0 4px;color:var(--text-dim)}
+#flow input,#flow select,#flow textarea{background:var(--bg-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;min-width:240px}
+.nav-group{padding:12px 12px 4px;color:var(--text-faint);font-size:12px}
+@media(max-width:760px){.app{flex-direction:column}.sidebar{position:static;width:100%;height:auto}}
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar">
+#mod-45 h1{font-family:var(--display);font-size:28px;margin:0 0 6px}#mod-45 table{width:100%;border-collapse:collapse;text-align:left}#mod-45 th,#mod-45 td{padding:9px 10px;border-bottom:1px solid var(--border-soft)}#flow input.ed{min-width:64px;width:100%}
+
+.fbg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.app-side{background:#0c0c0c;border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px}
+.mocks{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:16px}
+.mock{width:270px;background:#111214;border:1px solid #26282c;border-radius:20px;padding:18px}
+.mt{color:#8b9099;margin-bottom:8px}
+.act{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:10px;border:1px solid #2c2f34;border-radius:10px}
+.act em{font-style:normal;white-space:nowrap}.act .y{color:var(--sage)}.act .x{color:var(--danger)}.act .z{color:#8b9099}
+.rule-box{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.rule-box ul{padding-left:18px;margin:8px 0 0}
+#flow select.pk{min-width:0;width:72px;padding:3px}
+@media(max-width:1000px){.fbg{grid-template-columns:1fr}}
+#mod-45 .page-head{display:block;margin-bottom:24px}
+
+#flowStats{margin-top:24px}#flowStats table{width:100%;text-align:left}</style></head><body>
+<div class="app" id="app"><aside class="sidebar">
     <div class="brand">
       <div class="brand-mark">
         <svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 16 C 6 16, 6 6, 10 6 S 14 16, 18 16 S 20 10, 20 10" fill="none" stroke="#c98a3d" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -281,7 +309,7 @@
           <div class="brand-title">萃取 · AI 中枢</div>
         </div>
       </div>
-      <div class="brand-sub">AI 平台与管理后台 · 第 5 章需求原型</div>
+      <div class="brand-sub">AI 曲线管理后台</div>
     </div>
 
     <div class="env-switch" id="envSwitch">
@@ -290,53 +318,7 @@
       <div class="env-pill" data-env="prod">Prod</div>
     </div>
 
-    <nav class="nav" id="navList">
-      <div class="nav-item" data-target="mod-45">
-        <span class="nav-num">4.5</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">意见反馈闭环</span>
-      </div>
-      <div class="nav-item is-active" data-target="mod-51">
-        <span class="nav-num">5.1</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">模型配置中心</span>
-      </div>
-      <div class="nav-item" data-target="mod-52">
-        <span class="nav-num">5.2</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">Prompt 管理</span>
-      </div>
-      <div class="nav-item" data-target="mod-53">
-        <span class="nav-num">5.3</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">规则引擎配置</span>
-      </div>
-      <div class="nav-item" data-target="mod-54">
-        <span class="nav-num">5.4</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">可解释性看板</span>
-      </div>
-      <div class="nav-item" data-target="mod-55">
-        <span class="nav-num">5.5</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">训练任务管理</span>
-      </div>
-      <div class="nav-item" data-target="mod-56">
-        <span class="nav-num">5.6</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">训练监控与曲线</span>
-      </div>
-      <div class="nav-item" data-target="mod-57">
-        <span class="nav-num">5.7</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">模型发布与灰度</span>
-      </div>
-      <div class="nav-item" data-target="mod-58">
-        <span class="nav-num">5.8</span>
-        <svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span class="nav-label">曲线分发任务</span>
-      </div>
-    </nav>
+    <nav class="nav" id="navList"><div class="nav-group">曲线与规则</div><div class="nav-item" data-key="1"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">知识库曲线</span></div><div class="nav-item" data-key="3"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">匹配规则</span></div><div class="nav-item" data-key="4"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">缩放与微调</span></div><div class="nav-item" data-key="5"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">优化规则</span></div><div class="nav-item" data-key="6"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">文案配置</span></div><div class="nav-group">上线与审核</div><div class="nav-item" data-key="7"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">测试与发布</span></div><div class="nav-item" data-key="8"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">权限审核</span></div><div class="nav-group">数据</div><div class="nav-item" data-key="mod-45"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">反馈与记录</span></div><div class="nav-group">AI 设置</div><div class="nav-item" data-key="mod-51"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">模型配置</span></div><div class="nav-item" data-key="mod-52"><svg class="nav-curve" viewBox="0 0 20 12"><path d="M1 9 Q5 2 9 6 T19 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="nav-label">Prompt 管理</span></div></nav>
 
     <div class="role-switch">
       <div class="role-label">当前身份</div>
@@ -345,136 +327,21 @@
         <option value="算法工程师" selected>算法工程师</option>
         <option value="管理员">管理员</option>
       </select>
-      <div class="role-hint" id="roleHint">按 5.x.3 权限边界表：置灰按钮表示该身份无权操作。</div>
+      <div class="role-hint" id="roleHint">置灰按钮表示该身份无权操作。</div>
     </div>
   </aside>
-
-  <!-- ============ MAIN ============ -->
-  <main class="main">
-    <header class="topbar">
-      <div class="crumb">AI 平台与管理后台 / <b id="crumbTitle">模型配置中心</b></div>
-      <div class="topbar-right">
-        <div class="search">🔍 搜索模块 / Prompt / 曲线ID…</div>
-        <div class="badge b-accent">v0.9 原型</div>
-      </div>
-    </header>
-
-    <div class="content">
-
-      <!-- ======================================================= -->
-      <!-- 4.5 意见反馈闭环 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-45">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">4.5 FEEDBACK LOOP</div>
-            <div class="page-title">意见反馈闭环</div>
-            <div class="page-desc">用户满意度数据是驱动 AI 迭代的核心资产：保存曲线后展示反馈卡片（最多1题，可跳过），重新生成行为自动记录为隐式负反馈；数据关联 model_version + prompt_version + rule_version，回流至 5.2 Prompt 效果统计与 5.4 可解释性看板。</div>
-          </div>
-        </div>
-
-        <div class="stack-cols">
-          <div>
-            <div class="panel" style="background:#0c0c0d; border-color:#232326;">
-              <div class="panel-title" style="color:#8a8f98;">App 侧 · 保存 / 应用后触发</div>
-              <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
-
-                <div>
-                  <div style="text-align:center; font-size:11px; color:#6b7078; margin-bottom:8px;">AI 新建曲线 · 反馈卡片</div>
-                  <div class="fb-card" data-card="new" style="width:270px; background:#111214; border:1px solid #26282c; border-radius:20px; padding:18px; font-family:var(--sans); color:#e7e9ec;">
-                    <div style="font-size:12px; color:#a7abb3; margin-bottom:12px;">曲线已保存至「我的曲线」</div>
-                    <div style="font-size:13px; font-weight:600; margin-bottom:14px;">这条曲线的萃取效果，您满意吗？</div>
-                    <div style="display:flex; gap:6px; margin-bottom:12px;">
-                      <div class="fb-tier" data-tier="good" onclick="pickTier(this)" style="flex:1; text-align:center; padding:9px 2px; border-radius:10px; border:1px solid #2c2f34; cursor:pointer; font-size:11.5px;">🙂<br>满意</div>
-                      <div class="fb-tier" data-tier="ok" onclick="pickTier(this)" style="flex:1; text-align:center; padding:9px 2px; border-radius:10px; border:1px solid #2c2f34; cursor:pointer; font-size:11.5px;">😐<br>基本满意</div>
-                      <div class="fb-tier" data-tier="bad" onclick="pickTier(this)" style="flex:1; text-align:center; padding:9px 2px; border-radius:10px; border:1px solid #2c2f34; cursor:pointer; font-size:11.5px;">☹️<br>不满意</div>
-                    </div>
-                    <div class="fb-tags" style="display:none; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
-                      <span style="font-size:10px; color:#a7abb3; width:100%; margin-bottom:2px;">具体是哪里不理想？（可多选，可跳过）</span>
-                      <span class="fb-chip">偏苦</span><span class="fb-chip">偏涩</span><span class="fb-chip">太清淡</span><span class="fb-chip">缺乏层次</span><span class="fb-chip">萃取不足</span>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                      <span style="font-size:11px; color:#6b7078; cursor:pointer;">跳过</span>
-                      <span style="font-size:11.5px; color:#3b82f6; font-weight:600; cursor:pointer;">提交</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <div style="text-align:center; font-size:11px; color:#6b7078; margin-bottom:8px;">AI 优化曲线 · 反馈卡片</div>
-                  <div class="fb-card" data-card="optimize" style="width:270px; background:#111214; border:1px solid #26282c; border-radius:20px; padding:18px; font-family:var(--sans); color:#e7e9ec;">
-                    <div style="font-size:12px; color:#a7abb3; margin-bottom:12px;">优化结果已应用</div>
-                    <div style="font-size:13px; font-weight:600; margin-bottom:14px;">这次调整，达到您的预期了吗？</div>
-                    <div style="display:flex; gap:6px; margin-bottom:14px;">
-                      <div class="fb-tier" data-tier="good" onclick="pickTier(this)" style="flex:1; text-align:center; padding:9px 2px; border-radius:10px; border:1px solid #2c2f34; cursor:pointer; font-size:11.5px;">🙂<br>满意</div>
-                      <div class="fb-tier" data-tier="ok" onclick="pickTier(this)" style="flex:1; text-align:center; padding:9px 2px; border-radius:10px; border:1px solid #2c2f34; cursor:pointer; font-size:11.5px;">😐<br>基本满意</div>
-                      <div class="fb-tier" data-tier="bad" onclick="pickTier(this)" style="flex:1; text-align:center; padding:9px 2px; border-radius:10px; border:1px solid #2c2f34; cursor:pointer; font-size:11.5px;">☹️<br>不满意</div>
-                    </div>
-                    <div style="font-size:10px; color:#a7abb3; margin-bottom:8px;">这次调整针对的问题，改善了吗？（逐项可选，可跳过）</div>
-                    <div style="display:flex; flex-direction:column; gap:9px; margin-bottom:14px;">
-                      <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:11.5px;">偏苦</span>
-                        <div style="display:flex; gap:6px;">
-                          <span class="fb-improve" data-pair="p1" data-val="yes" onclick="pickImprove(this)">已改善</span>
-                          <span class="fb-improve" data-pair="p1" data-val="no" onclick="pickImprove(this)">未改善</span>
-                        </div>
-                      </div>
-                      <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:11.5px;">缺乏层次</span>
-                        <div style="display:flex; gap:6px;">
-                          <span class="fb-improve" data-pair="p2" data-val="yes" onclick="pickImprove(this)">已改善</span>
-                          <span class="fb-improve" data-pair="p2" data-val="no" onclick="pickImprove(this)">未改善</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                      <span style="font-size:11px; color:#6b7078; cursor:pointer;">跳过</span>
-                      <span style="font-size:11.5px; color:#3b82f6; font-weight:600; cursor:pointer;">提交</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-              <style>
-                .fb-tier.is-picked{ border-color:#3b82f6 !important; background:#152238; color:#9dc0ff; }
-                .fb-chip{ font-size:10.5px; color:#c7cbd1; background:#1a1c1f; border:1px solid #2c2f34; padding:4px 9px; border-radius:999px; cursor:pointer; }
-                .fb-chip.is-picked{ border-color:#3b82f6; color:#9dc0ff; background:#152238; }
-                .fb-improve{ font-size:10px; padding:4px 9px; border-radius:999px; border:1px solid #2c2f34; color:#c7cbd1; cursor:pointer; }
-                .fb-improve.is-yes{ border-color:#7fa88a; color:#a9cbb2; background:#182420; }
-                .fb-improve.is-no{ border-color:#c1554b; color:#e2938b; background:#2a1a19; }
-              </style>
-            </div>
-          </div>
-
-          <div>
-            <div class="panel">
-              <div class="panel-title">反馈规则</div>
-              <ul style="margin:0; padding-left:18px; font-size:12px; color:var(--text-dim); line-height:2;">
-                <li>满意 / 基本满意 / 不满意 三档，最多 1 题，可一键跳过</li>
-                <li>AI 新建曲线：选择「不满意」时可选标注具体不理想的问题标签</li>
-                <li>AI 优化曲线：可逐项标注本次调整的问题标签是否已改善</li>
-                <li>重新生成行为自动记录为<b style="color:#e2938b;">隐式负反馈</b>，无需用户主动填写</li>
-                <li>反馈数据关联 <span class="mono">model_version</span> / <span class="mono">prompt_version</span> / <span class="mono">rule_version</span></li>
-              </ul>
-            </div>
-            <div class="kpi-row" style="grid-template-columns:1fr 1fr; margin-bottom:0;">
-              <div class="kpi"><div class="kpi-label">满意度正反馈率</div><div class="kpi-value">73%</div><div class="kpi-note">目标 ≥ 70%</div></div>
-              <div class="kpi"><div class="kpi-label">反馈转有效训练样本</div><div class="kpi-value">64%</div><div class="kpi-note">目标 ≥ 60%</div></div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="rule">
+<main class="main"><header class="topbar"><div class="crumb">AI 曲线管理后台 / <b id="crumbTitle"></b></div></header>
+<div class="content"><section class="module" id="flow"></section><section class="module" id="mod-45"><div class="page-head"><div class="page-title">意见反馈闭环</div><div class="page-desc">根据用户操作自动记录满意度，不弹窗、不需要用户打分。</div></div><div class="fbg"><div class="app-side"><b>App 侧 · 按操作自动记录</b><div class="mocks"><div class="mock"><div class="mt">AI 新建曲线</div><b>曲线已生成</b><div class="act"><span>保存曲线</span><em class="y">满意</em></div><div class="act"><span>重新生成</span><em class="x">不满意</em></div><div class="act"><span>在此基础上微调</span><em class="x">不满意</em></div><div class="act"><span>未保存退出</span><em class="z">不计入</em></div></div><div class="mock"><div class="mt">AI 优化曲线</div><b>本次优化：偏苦、缺乏层次</b><div class="act"><span>保存为新曲线</span><em class="y">满意 · 已改善</em></div><div class="act"><span>覆盖原曲线</span><em class="y">满意 · 已改善</em></div><div class="act"><span>继续调整</span><em class="x">不满意 · 未改善</em></div><div class="act"><span>未保存退出</span><em class="z">不计入</em></div></div></div></div><div><div class="rule-box"><b>反馈规则</b><ul><li>新建：保存曲线记满意；重新生成、在此基础上微调记不满意</li><li>优化：保存为新曲线或覆盖原曲线记满意，所选标签均记「已改善」</li><li>优化：继续调整记不满意，所选标签均记「未改善」</li><li>未保存直接关闭或退出，不计入</li><li>反馈数据关联 rule_version / prompt_version</li></ul></div><div class="kpi-row" style="grid-template-columns:1fr 1fr"><div class="kpi"><div class="kpi-label">满意度正反馈率</div><div class="kpi-value">73%</div><div class="kpi-note">目标 ≥ 70%（示例）</div></div><div class="kpi"><div class="kpi-label">优化问题改善率</div><div class="kpi-value">68%</div><div class="kpi-note">示例数据</div></div></div></div></div><hr class="rule">
 
         <div class="panel-title" style="margin-bottom:10px;">Admin 反馈聚合看板 · 按版本 / 时间 / 问题类型</div>
         <div class="stack-cols">
           <div class="chart-box">
-            <div class="field-label">满意度趋势 · 按模型版本</div>
+            <div class="field-label">满意度趋势 · 按规则版本</div>
             <svg viewBox="0 0 400 120" width="100%" height="120">
               <polyline points="0,80 60,74 120,60 180,56 240,42 300,38 360,30" fill="none" stroke="#7fa88a" stroke-width="2"/>
               <polyline points="0,30 60,32 120,58 180,60 240,74 300,78 360,84" fill="none" stroke="#c1554b" stroke-width="2" stroke-dasharray="3,3"/>
             </svg>
-            <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#7fa88a"></span>满意+基本满意</span><span class="legend-item"><span class="legend-dot" style="background:#c1554b"></span>不满意</span></div>
+            <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#7fa88a"></span>满意</span><span class="legend-item"><span class="legend-dot" style="background:#c1554b"></span>不满意</span></div>
           </div>
           <div class="panel">
             <div class="panel-title">未改善问题标签 Top5（不满意样本）</div>
@@ -492,16 +359,10 @@
             </div>
           </div>
         </div>
-        <div class="section-note">该聚合数据同时回流至 <b>5.2 Prompt 管理</b>（Prompt 效果统计）与 <b>5.4 可解释性看板</b>（Prompt 版本效果对比），供算法工程师定位待优化的问题标签。</div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.1 模型配置中心 -->
-      <!-- ======================================================= -->
-      <section class="module is-active" id="mod-51">
+        <div id="flowStats"></div></section><section class="module" id="mod-51">
         <div class="page-head">
           <div>
-            <div class="page-eyebrow">5.1 MODEL CONFIG CENTER</div>
+            
             <div class="page-title">模型配置中心</div>
             <div class="page-desc">注册与管理 AI 能力模块（槽位抽取 / 曲线说明生成 / 识豆 OCR+NLU / 通用对话），按 dev / staging / prod 环境隔离配置。</div>
           </div>
@@ -619,21 +480,16 @@
               </div>
               <div class="panel">
                 <div class="panel-title">变更审批</div>
-                <div class="section-note warn">修改 PROD 模型参数 / Endpoint 需算法工程师 + 产品负责人审批，超时 48h 自动提醒（不自动通过）。</div>
+                <div class="section-note warn">修改 PROD 模型参数 / Endpoint 需管理员审批，超时 48h 自动提醒（不自动通过）。</div>
                 <button class="btn sm requires-admin" style="width:100%; margin-top:4px;">停用该模块</button>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.2 Prompt 管理 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-52">
+      </section><section class="module" id="mod-52">
         <div class="page-head">
           <div>
-            <div class="page-eyebrow">5.2 PROMPT MANAGEMENT</div>
+            
             <div class="page-title">Prompt 管理</div>
             <div class="page-desc">按能力模块分类管理 Prompt 模板，支持变量占位符、版本历史、staging 验证与回滚，以及感知层文案配置。</div>
           </div>
@@ -731,475 +587,8 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.3 规则引擎配置 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-53">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">5.3 RULE ENGINE CONFIG</div>
-            <div class="page-title">规则引擎配置</div>
-            <div class="page-desc">配置「问题标签 → 调整动作」映射，规则集版本与曲线 metadata 关联，当前激活 <span class="mono">rule_v14</span>。</div>
-          </div>
-          <button class="btn primary" onclick="openDrawer()">+ 新建规则</button>
-        </div>
-
-        <div class="panel-title">口感（6）</div>
-        <div class="table-wrap" style="margin-bottom:18px;">
-          <table>
-            <thead><tr><th>问题标签</th><th>调整参数</th><th>方向</th><th>范围</th><th>优先级</th><th>状态</th><th></th></tr></thead>
-            <tbody>
-              <tr><td>偏苦</td><td>水温</td><td>减少</td><td class="mono">1–2°C</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>偏酸</td><td>水温</td><td>增加</td><td class="mono">1–2°C</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>偏涩</td><td>研磨度</td><td>调粗</td><td class="mono">30–60μm</td><td class="mono">40</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>太清淡</td><td>粉量</td><td>增加</td><td class="mono">0.5–1g</td><td class="mono">55</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>太厚重</td><td>粉量</td><td>减少</td><td class="mono">0.5–1g</td><td class="mono">55</td><td><div class="toggle"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>缺乏层次</td><td>研磨度</td><td>调粗</td><td class="mono">20–40μm</td><td class="mono">60</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="panel-title">风味（6）</div>
-        <div class="table-wrap" style="margin-bottom:18px;">
-          <table>
-            <thead><tr><th>问题标签</th><th>调整参数</th><th>方向</th><th>范围</th><th>优先级</th><th>状态</th><th></th></tr></thead>
-            <tbody>
-              <tr><td>更多花香</td><td>水温</td><td>增加</td><td class="mono">1–2°C</td><td class="mono">45</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>更多果味</td><td>水温</td><td>增加</td><td class="mono">1°C</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>更多甜感</td><td>萃取时间</td><td>延长</td><td class="mono">5–8s</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>更少焦糊味</td><td>水温</td><td>减少</td><td class="mono">2–3°C</td><td class="mono">45</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>更多巧克力感</td><td>研磨度</td><td>调细</td><td class="mono">20–30μm</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>更多坚果感</td><td>注水方式</td><td>调整</td><td class="mono">中段加强</td><td class="mono">55</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="panel-title">萃取问题（3）</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>问题标签</th><th>调整参数</th><th>方向</th><th>范围</th><th>优先级</th><th>状态</th><th></th></tr></thead>
-            <tbody>
-              <tr><td>萃取过度</td><td>研磨度</td><td>调粗</td><td class="mono">40–60μm</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>萃取不足</td><td>研磨度</td><td>调细</td><td class="mono">40–60μm</td><td class="mono">50</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-              <tr><td>通道效应</td><td>研磨度</td><td>调粗</td><td class="mono">20–30μm</td><td class="mono">35</td><td><div class="toggle on"></div></td><td><button class="btn sm ghost" onclick="openDrawer()">编辑</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.4 可解释性看板 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-54">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">5.4 EXPLAINABILITY</div>
-            <div class="page-title">可解释性看板</div>
-            <div class="page-desc">查询单次生成 / 优化的完整链路：输入 → 意图识别 → 槽位解析 → 规则命中 → 输出参数。</div>
-          </div>
-        </div>
-
-        <div class="panel" style="margin-bottom:16px;">
-          <div class="field-row">
-            <div class="field"><label class="field-label">曲线 ID / 用户 ID</label><input class="input" placeholder="curve_8f21a3 或 u_10293"></div>
-            <div class="field"><label class="field-label">时间范围</label><select class="input"><option>最近 24h</option><option>最近 7 天</option></select></div>
-          </div>
-          <button class="btn primary sm">查询</button>
-        </div>
-
-        <div class="table-wrap" style="margin-bottom:16px;">
-          <table>
-            <thead><tr><th>时间</th><th>用户</th><th>类型</th><th>使用版本</th><th>耗时</th><th>结果</th><th></th></tr></thead>
-            <tbody>
-              <tr onclick="toggleTrace(this)" style="cursor:pointer;">
-                <td class="mono">14:02:11</td><td class="mono">u10*****293</td><td>新建</td><td class="mono">m2.3.1/p1.6/r14</td><td class="mono">1240ms</td><td><span class="badge b-ok">成功</span></td><td>▾</td>
-              </tr>
-              <tr class="trace-row" style="display:none;"><td colspan="7">
-                <div class="flow">
-                  <div class="flow-node">① 输入：埃塞俄比亚浅烘、偏花香变压曲线</div><span class="flow-arrow">→</span>
-                  <div class="flow-node">② 意图：新建曲线 (0.94)</div><span class="flow-arrow">→</span>
-                  <div class="flow-node">③ 槽位：产地=埃塞俄比亚, 烘焙度=浅烘</div><span class="flow-arrow">→</span>
-                  <div class="flow-node on">④ 命中规则：更多花香 → 水温+1.5°C</div><span class="flow-arrow">→</span>
-                  <div class="flow-node">⑤ 输出：4 阶段变压曲线</div>
-                </div>
-              </td></tr>
-              <tr onclick="toggleTrace(this)" style="cursor:pointer;">
-                <td class="mono">14:01:55</td><td class="mono">u55*****810</td><td>优化</td><td class="mono">m2.3.1/p3.1/r14</td><td class="mono">980ms</td><td><span class="badge b-bad">失败</span></td><td>▾</td>
-              </tr>
-              <tr class="trace-row" style="display:none;"><td colspan="7">
-                <div class="flow"><div class="flow-node">数据缺失 · 该请求发生在 rule_v14 上线前，链路详情不完整</div></div>
-              </td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title" style="cursor:pointer;" onclick="this.nextElementSibling.classList.toggle('is-open')">统计看板（点击展开 / 收起）▾</div>
-          <div class="grid" style="display:none;" id="statsPanel">
-            <div class="chart-box">
-              <div class="field-label">意图识别分布</div>
-              <svg viewBox="0 0 200 100" width="100%" height="100">
-                <rect x="10" y="30" width="24" height="60" fill="#c98a3d"/>
-                <rect x="46" y="55" width="24" height="35" fill="#7fa88a"/>
-                <rect x="82" y="70" width="24" height="20" fill="#7ea3c4"/>
-                <rect x="118" y="80" width="24" height="10" fill="#5c5346"/>
-              </svg>
-              <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#c98a3d"></span>新建 0.91</span><span class="legend-item"><span class="legend-dot" style="background:#7fa88a"></span>优化 0.87</span></div>
-            </div>
-            <div class="chart-box">
-              <div class="field-label">规则命中率 → 保存率</div>
-              <svg viewBox="0 0 200 100" width="100%" height="100">
-                <polyline points="10,80 50,60 90,45 130,50 170,30" fill="none" stroke="#c98a3d" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="chart-box">
-              <div class="field-label">Prompt 版本效果对比</div>
-              <div style="font-size:11.5px; color:var(--text-dim); line-height:1.8;">
-                v3.0 满意度 68% ・ 平均轮次 1.6<br>
-                v3.1 满意度 76% ・ 平均轮次 1.3
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.5 训练任务管理 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-55">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">5.5 TRAINING JOBS</div>
-            <div class="page-title">训练任务管理</div>
-            <div class="page-desc">创建与追踪 Prompt 优化 / 模型微调 / 曲线参数预测任务，含超参配置与实时日志。</div>
-          </div>
-          <button class="btn primary requires-eng">+ 创建训练任务</button>
-        </div>
-
-        <div class="tabs">
-          <div class="tab is-active" data-tabgroup="t55" data-tab="list">任务列表</div>
-          <div class="tab" data-tabgroup="t55" data-tab="detail">任务详情 · slot-ft-0704</div>
-        </div>
-
-        <div class="tabpanel is-active" data-tabgroup="t55" data-tab="list">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>任务名称</th><th>类型</th><th>状态</th><th>创建人</th><th>创建时间</th><th></th></tr></thead>
-              <tbody>
-                <tr onclick="switchTab('t55','detail')" style="cursor:pointer;">
-                  <td class="mono">slot-ft-0704</td><td>模型微调</td><td><span class="badge b-info">运行中</span></td><td>@zhang.wei</td><td class="mono">2026-07-04 09:12</td><td><button class="btn sm ghost">查看</button></td>
-                </tr>
-                <tr>
-                  <td class="mono">prompt-opt-0629</td><td>Prompt优化</td><td><span class="badge b-ok">成功</span></td><td>@li.na</td><td class="mono">2026-06-29 21:40</td><td><button class="btn sm ghost">查看</button></td>
-                </tr>
-                <tr>
-                  <td class="mono">curve-pred-0615</td><td>曲线参数预测</td><td><span class="badge b-bad">失败</span></td><td>@zhang.wei</td><td class="mono">2026-06-15 03:02</td><td><button class="btn sm ghost">重试</button></td>
-                </tr>
-                <tr>
-                  <td class="mono">bean-ocr-ft-0601</td><td>模型微调</td><td><span class="badge b-off">已取消</span></td><td>@li.na</td><td class="mono">2026-06-01 11:00</td><td><button class="btn sm ghost">克隆</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="tabpanel" data-tabgroup="t55" data-tab="detail">
-          <div class="stack-cols">
-            <div>
-              <div class="panel">
-                <div class="panel-title">基本配置</div>
-                <div class="field-row">
-                  <div><div class="field-label">基座模型</div><div class="mono">slot-extraction v2.2.4</div></div>
-                  <div><div class="field-label">数据集</div><div class="mono">feedback_0701.jsonl (86MB)</div></div>
-                </div>
-                <div class="field-row" style="margin-top:12px;">
-                  <div><div class="field-label">learning_rate / epochs</div><div class="mono">1e-4 / 12</div></div>
-                  <div><div class="field-label">batch_size / LoRA rank</div><div class="mono">32 / 8</div></div>
-                </div>
-              </div>
-              <div class="panel">
-                <div class="tabs" style="margin-bottom:14px;">
-                  <div class="tab is-active" data-tabgroup="t55d" data-tab="log">实时日志</div>
-                  <div class="tab" data-tabgroup="t55d" data-tab="metrics">指标</div>
-                  <div class="tab" data-tabgroup="t55d" data-tab="artifact">产出物</div>
-                </div>
-                <div class="tabpanel is-active" data-tabgroup="t55d" data-tab="log">
-                  <div style="background:var(--bg-2); padding:12px; border-radius:8px; font-family:var(--mono); font-size:11.5px; color:var(--text-dim); max-height:200px; overflow-y:auto;">
-                    <div>[epoch 7] loss=0.312 val_loss=0.298</div>
-                    <div>[epoch 8] loss=0.301 val_loss=0.293</div>
-                    <div>[epoch 9] loss=0.289 val_loss=0.290</div>
-                    <div style="color:#e8c17e;">[WARN] val_loss 连续 2 个 epoch 未显著下降</div>
-                  </div>
-                </div>
-                <div class="tabpanel" data-tabgroup="t55d" data-tab="metrics">
-                  <svg viewBox="0 0 300 100" width="100%" height="110">
-                    <polyline points="0,80 40,60 80,50 120,42 160,38 200,34 240,31 280,29" fill="none" stroke="#c98a3d" stroke-width="2"/>
-                    <polyline points="0,85 40,66 80,55 120,50 160,47 200,46 240,46 280,47" fill="none" stroke="#7ea3c4" stroke-width="2"/>
-                  </svg>
-                  <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#c98a3d"></span>loss</span><span class="legend-item"><span class="legend-dot" style="background:#7ea3c4"></span>val_loss</span></div>
-                </div>
-                <div class="tabpanel" data-tabgroup="t55d" data-tab="artifact">
-                  <div class="field-row"><div class="field-label">Checkpoint</div><div class="mono">ckpt-slot-ft-0704-e9.tar (2.1GB)</div></div>
-                  <button class="btn sm" style="margin-top:10px;">下载评估报告</button>
-                </div>
-              </div>
-            </div>
-            <div>
-              <div class="panel">
-                <div class="panel-title">状态流转</div>
-                <div class="flow" style="flex-direction:column; align-items:flex-start; gap:8px;">
-                  <div class="flow-node">草稿</div><div class="flow-arrow">↓</div>
-                  <div class="flow-node">排队中</div><div class="flow-arrow">↓</div>
-                  <div class="flow-node on">运行中</div><div class="flow-arrow">↓</div>
-                  <div class="flow-node">成功 / 失败</div>
-                </div>
-              </div>
-              <button class="btn sm requires-eng" style="width:100%;">取消任务</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.6 训练监控与训练曲线 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-56">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">5.6 TRAINING MONITORING</div>
-            <div class="page-title">训练监控与训练曲线</div>
-            <div class="page-desc">四个区域：运行状态与告警、训练曲线、业务指标、多 Run 实验对比。数据延迟 T+1h。</div>
-          </div>
-        </div>
-
-        <div class="kpi-row">
-          <div class="kpi"><div class="kpi-label">运行中任务</div><div class="kpi-value">2</div></div>
-          <div class="kpi alert"><div class="kpi-label">待处理告警</div><div class="kpi-value">1</div><div class="kpi-note">val_loss 连续 5 个 epoch 未下降</div></div>
-          <div class="kpi"><div class="kpi-label">一次保存率（本周）</div><div class="kpi-value">42.7%</div></div>
-          <div class="kpi"><div class="kpi-label">满意度正反馈率</div><div class="kpi-value">73%</div></div>
-        </div>
-
-        <div class="chart-box" style="margin-bottom:14px;">
-          <div class="panel-title">训练曲线 · 多 Run 对比</div>
-          <svg viewBox="0 0 640 140" width="100%" height="140">
-            <polyline points="0,120 80,90 160,70 240,58 320,50 400,45 480,42 560,40 640,39" fill="none" stroke="#c98a3d" stroke-width="2"/>
-            <polyline points="0,124 80,100 160,84 240,72 320,64 400,58 480,55 560,53 640,52" fill="none" stroke="#7fa88a" stroke-width="2"/>
-            <polyline points="0,128 80,116 160,108 240,102 320,99 400,97 480,96 560,96 640,96" fill="none" stroke="#7ea3c4" stroke-width="2"/>
-          </svg>
-          <div class="chart-legend">
-            <span class="legend-item"><span class="legend-dot" style="background:#c98a3d"></span>slot-ft-0704 (loss)</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#7fa88a"></span>prompt-opt-0629 (loss)</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#7ea3c4"></span>curve-pred-0615 (loss)</span>
-          </div>
-        </div>
-
-        <div class="stack-cols">
-          <div class="chart-box">
-            <div class="panel-title">业务指标 · 按模型版本</div>
-            <svg viewBox="0 0 400 120" width="100%" height="120">
-              <polyline points="0,90 60,80 120,70 180,55 240,45 300,38 360,34" fill="none" stroke="#c98a3d" stroke-width="2"/>
-              <polyline points="0,100 60,95 120,90 180,80 240,70 300,62 360,58" fill="none" stroke="#d9a441" stroke-width="2"/>
-            </svg>
-            <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#c98a3d"></span>一次保存率</span><span class="legend-item"><span class="legend-dot" style="background:#d9a441"></span>优化应用率</span></div>
-          </div>
-          <div class="panel">
-            <div class="panel-title">告警配置</div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>类型</th><th>阈值</th><th>接收人</th></tr></thead>
-                <tbody>
-                  <tr><td>val_loss 未下降</td><td class="mono">N=5</td><td>创建人+管理员</td></tr>
-                  <tr><td>一次保存率跌破</td><td class="mono">&lt;30%</td><td>工程师+产品</td></tr>
-                  <tr><td>GPU 利用率低</td><td class="mono">&lt;20%/30min</td><td>算法工程师</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.7 模型发布与灰度 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-57">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">5.7 MODEL RELEASE & CANARY</div>
-            <div class="page-title">模型发布与灰度</div>
-            <div class="page-desc">从训练产出发布模型版本，staging 验收后审批发布 prod；支持 A/B 灰度与一键回滚。</div>
-          </div>
-          <button class="btn primary requires-eng">发布为新版本</button>
-        </div>
-
-        <div class="tabs">
-          <div class="tab is-active" data-tabgroup="t57" data-tab="list">版本列表</div>
-          <div class="tab" data-tabgroup="t57" data-tab="canary">灰度配置</div>
-        </div>
-
-        <div class="tabpanel is-active" data-tabgroup="t57" data-tab="list">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>版本</th><th>来源 Run</th><th>状态</th><th>激活时间</th><th></th></tr></thead>
-              <tbody>
-                <tr><td class="mono">slot-extraction v2.3.1</td><td class="mono">slot-ft-0704</td><td><span class="badge b-ok">已激活</span></td><td class="mono">2026-07-02</td><td><button class="btn sm ghost requires-admin">回滚</button></td></tr>
-                <tr><td class="mono">slot-extraction v2.3.0</td><td class="mono">slot-ft-0620</td><td><span class="badge b-off">已归档</span></td><td class="mono">2026-06-20</td><td><button class="btn sm ghost requires-eng">回滚</button></td></tr>
-                <tr><td class="mono">curve-explainer v1.4.0</td><td class="mono">prompt-opt-0629</td><td><span class="badge b-info">staging 中</span></td><td class="mono">—</td><td><button class="btn sm ghost requires-admin">审批发布</button></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="tabpanel" data-tabgroup="t57" data-tab="canary">
-          <div class="panel">
-            <div class="panel-title">灰度实验配置</div>
-            <div class="field"><label class="field-label">实验名称</label><input class="input" value="slot-v2.3.1-canary"></div>
-            <div class="field-row">
-              <div class="field"><label class="field-label">版本 A</label><select class="input"><option>v2.3.0（对照）</option></select></div>
-              <div class="field"><label class="field-label">版本 B</label><select class="input"><option>v2.3.1（实验）</option></select></div>
-            </div>
-            <div class="field-row">
-              <div class="field"><label class="field-label">流量分配</label><input class="input" value="A 50% / B 50%"></div>
-              <div class="field"><label class="field-label">实验周期</label><input class="input" value="7 天"></div>
-            </div>
-            <div class="field"><label class="field-label">目标指标</label><select class="input"><option>一次保存率</option><option>满意度</option></select></div>
-            <div class="section-note warn">提前终止条件：满意度 &lt; 20% 时自动终止实验。</div>
-            <button class="btn primary requires-eng">启动实验</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 5.8 曲线分发任务 -->
-      <!-- ======================================================= -->
-      <section class="module" id="mod-58">
-        <div class="page-head">
-          <div>
-            <div class="page-eyebrow">5.8 CURVE DISTRIBUTION</div>
-            <div class="page-title">训练 / 发布后的曲线分发</div>
-            <div class="page-desc">将官方 / 训练产出曲线批量写入指定曲线库并分发到目标账号，运营人员为主要操作角色。</div>
-          </div>
-          <button class="btn primary">+ 创建分发任务</button>
-        </div>
-
-        <div class="tabs">
-          <div class="tab is-active" data-tabgroup="t58" data-tab="list">任务列表</div>
-          <div class="tab" data-tabgroup="t58" data-tab="detail">任务详情 · 埃塞浅烘花香系列</div>
-        </div>
-
-        <div class="tabpanel is-active" data-tabgroup="t58" data-tab="list">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>任务名称</th><th>状态</th><th>目标库</th><th>目标账号数</th><th>创建时间</th><th></th></tr></thead>
-              <tbody>
-                <tr onclick="switchTab('t58','detail')" style="cursor:pointer;">
-                  <td>埃塞浅烘花香系列</td><td><span class="badge b-info">执行中</span></td><td>官方精选库</td><td class="mono">3,200</td><td class="mono">2026-07-06 10:00</td><td><button class="btn sm ghost">查看</button></td>
-                </tr>
-                <tr>
-                  <td>KOL 内测批次 07</td><td><span class="badge b-ok">已完成</span></td><td>KOL 曲线库</td><td class="mono">86</td><td class="mono">2026-07-01 09:30</td><td><button class="btn sm ghost">查看</button></td>
-                </tr>
-                <tr>
-                  <td>活动库-夏日冷萃</td><td><span class="badge b-off">已暂停</span></td><td>活动库</td><td class="mono">1,500</td><td class="mono">2026-06-25 14:00</td><td><button class="btn sm ghost">恢复</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="tabpanel" data-tabgroup="t58" data-tab="detail">
-          <div class="stack-cols">
-            <div>
-              <div class="panel">
-                <div class="panel-title">配置信息</div>
-                <div class="field-row">
-                  <div><div class="field-label">曲线来源</div><div class="mono">curve-explainer v1.4.0</div></div>
-                  <div><div class="field-label">分发模式</div><div>仅入库 + 复制到我的曲线</div></div>
-                </div>
-                <div class="field-row" style="margin-top:12px;">
-                  <div><div class="field-label">命名规则</div><div class="mono">AI_{'{'}origin{'}'}_{'{'}roast{'}'}_{'{'}version{'}'}_{'{'}index{'}'}</div></div>
-                  <div><div class="field-label">权限设置</div><div>可下载 / 可编辑</div></div>
-                </div>
-              </div>
-              <div class="panel">
-                <div class="panel-title">分发进度</div>
-                <div class="progressbar"><div style="width:64%"></div></div>
-                <div class="field-row" style="margin-top:10px;">
-                  <div class="kpi" style="padding:10px;"><div class="kpi-label">已完成 / 总数</div><div class="kpi-value" style="font-size:18px;">2,048 / 3,200</div></div>
-                  <div class="kpi" style="padding:10px;"><div class="kpi-label">失败</div><div class="kpi-value" style="font-size:18px; color:#e2938b;">12</div></div>
-                </div>
-                <button class="btn sm" style="margin-top:10px;">暂停</button>
-                <button class="btn sm ghost">重试失败账号</button>
-              </div>
-            </div>
-            <div>
-              <div class="panel">
-                <div class="panel-title">分发前预览（前 3 条）</div>
-                <div style="font-family:var(--mono); font-size:11.5px; color:var(--text-dim); line-height:2;">
-                  AI_埃塞俄比亚_浅烘_v1.4.0_001<br>
-                  AI_埃塞俄比亚_浅烘_v1.4.0_002<br>
-                  AI_埃塞俄比亚_浅烘_v1.4.0_003
-                </div>
-              </div>
-              <div class="section-note">目标账号数 &gt; 1000，预计耗时约 40 分钟。</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </main>
-</div>
-
-<!-- ============ 规则编辑抽屉 (5.3) ============ -->
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
-<div class="drawer" id="ruleDrawer">
-  <div class="drawer-head">
-    <div style="font-weight:600;">编辑规则 · 偏苦</div>
-    <div class="x-close" onclick="closeDrawer()">✕</div>
-  </div>
-  <div class="drawer-body">
-    <div class="field"><label class="field-label">问题标签</label><select class="input"><option>偏苦</option></select></div>
-    <div class="field-row">
-      <div class="field"><label class="field-label">调整参数类型</label><select class="input"><option>水温</option><option>研磨度</option><option>粉量</option></select></div>
-      <div class="field"><label class="field-label">调整方向</label><select class="input"><option>减少</option><option>增加</option></select></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label class="field-label">数值范围（最小）</label><input class="input" value="1"></div>
-      <div class="field"><label class="field-label">数值范围（最大）</label><input class="input" value="2"></div>
-    </div>
-    <div class="field"><label class="field-label">优先级（1–100，越小越优先）</label><input class="input" value="50"></div>
-    <div class="field"><label class="field-label">备注</label><textarea class="input" rows="3">过度萃取 / 水温过高导致的苦味调整</textarea></div>
-    <hr class="rule">
-    <div class="panel" style="background:var(--bg-2);">
-      <div class="panel-title">规则测试</div>
-      <div class="field-hint">输入当前曲线参数 + 问题标签，模拟输出调整方案，确认无误后再保存。</div>
-      <button class="btn sm ghost" style="margin-top:8px;">运行测试</button>
-    </div>
-  </div>
-  <div class="drawer-foot">
-    <button class="btn ghost" onclick="closeDrawer()">取消</button>
-    <button class="btn primary" onclick="closeDrawer()">保存</button>
-  </div>
-</div>
-
-<script>
-  // ---- 侧边导航切换 ----
-  const navItems = document.querySelectorAll('.nav-item');
-  const modules = document.querySelectorAll('.module');
-  const crumbTitle = document.getElementById('crumbTitle');
-  navItems.forEach(item => {
-    item.addEventListener('click', () => {
-      navItems.forEach(n => n.classList.remove('is-active'));
-      item.classList.add('is-active');
-      modules.forEach(m => m.classList.remove('is-active'));
-      document.getElementById(item.dataset.target.replace('mod-','mod-')).classList.add('is-active');
-      crumbTitle.textContent = item.querySelector('.nav-label').textContent;
-      document.querySelector('.content').scrollTop = 0;
-    });
-  });
-
-  // ---- 通用 tab 切换（同 tabgroup 内联动 tab 与 tabpanel） ----
+      </section></div></main></div>
+<script>// ---- 通用 tab 切换（同 tabgroup 内联动 tab 与 tabpanel） ----
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       const group = tab.dataset.tabgroup;
@@ -1230,8 +619,8 @@
   roleSelect.addEventListener('change', ()=>{
     document.body.dataset.role = roleSelect.value;
     const hints = {
-      '运营':'当前身份：运营。可查看大部分列表、创建/执行曲线分发任务；模型/Prompt/规则/训练相关的新建与发布操作已按权限表置灰。',
-      '算法工程师':'当前身份：算法工程师。可编辑 dev/staging 配置、创建训练任务；发布 / 回滚 prod 与硬删除需管理员，已按权限表置灰。',
+      '运营':'当前身份：运营。模型与 Prompt 的新建和发布已置灰。',
+      '算法工程师':'当前身份：算法工程师。可编辑测试环境配置；发布到 prod 需管理员。',
       '管理员':'当前身份：管理员。拥有全部操作权限。'
     };
     roleHint.textContent = hints[roleSelect.value];
@@ -1262,13 +651,133 @@
     el.classList.add(el.dataset.val === 'yes' ? 'is-yes' : 'is-no');
   }
 
-  // ---- 5.3 规则编辑抽屉 ----
-  function openDrawer(){
-    document.getElementById('ruleDrawer').classList.add('is-open');
-    document.getElementById('drawerBackdrop').classList.add('is-open');
-  }
-  function closeDrawer(){
-    document.getElementById('ruleDrawer').classList.remove('is-open');
-    document.getElementById('drawerBackdrop').classList.remove('is-open');
-  }
-</script>
+  </script><script>
+const table=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const card=x=>`<div class="card">${x}</div>`;
+const go=(n,t,p=1)=>`<button class="${p?'p':''}" data-go="${n}">${t}</button>`;
+const ok='<span class="tag">已发布</span>',wait='<span class="tag w">待确认</span>';
+let status='待审核',note='',published=false;
+const H='中深烘 / 深烘',C='醇厚饱满',B='均衡柔和 / 清爽明亮',Q='清爽明亮',A='极浅烘 / 浅烘 / 中浅烘';
+let curves=[['Leva 预浸泡 流量控制',C,'巧克力',H],['Leva 预浸泡',C,'甜感 / 巧克力',H],['Leva 流量控制',C,'甜感 / 坚果香',H],['Classic 9bar',C,'坚果香',H],['Leva 风格',C,'坚果香 / 甜感',H],['9bar 预浸泡 降压',C,'坚果香 / 甜感',H],['adaptive','均衡柔和','甜感 / 坚果香','中烘'],['gentle and sweet light',B,'甜感','中浅烘 / 中烘'],['Extramundo',B,'果香 / 甜感','极浅烘 / 中浅烘 / 中烘'],['Blooming',Q,'花香 / 果香',A,'水洗 / 日晒 / 蜜处理'],['allonge',Q,'花香 / 果香',A,'所有','选择奶咖后，不会再推荐此条曲线']].map((c,i)=>({id:i+1,name:c[0],style:c[1],aroma:c[2],roast:c[3],method:c[4]||'所有',remark:c[5]||'',state:'已发布'}));
+let nextId=12,ask=null,adv=false;
+const X={"match": [["极浅烘", "清爽明亮", "花香", "10（若用户选择美式/直饮，则11）"], ["极浅烘", "清爽明亮", "果香", "10（若用户选择美式/直饮，则11）"], ["极浅烘", "清爽明亮", "甜感", "9"], ["浅烘", "清爽明亮 · 推荐", "花香", "10（若用户选择美式/直饮，则11）"], ["浅烘", "清爽明亮 · 推荐", "果香", "10（若用户选择美式/直饮，则11）"], ["浅烘", "清爽明亮 · 推荐", "甜感", "9"], ["浅烘", "均衡柔和", "果香", "9"], ["浅烘", "均衡柔和", "甜感", "8"], ["浅烘", "均衡柔和", "坚果香", "8"], ["中浅烘", "均衡柔和 · 推荐", "果香", "9"], ["中浅烘", "均衡柔和 · 推荐", "甜感", "8、9"], ["中浅烘", "均衡柔和 · 推荐", "坚果香", "8"], ["中浅烘", "清爽明亮", "花香", "10、11"], ["中浅烘", "清爽明亮", "果香", "9、10、11"], ["中浅烘", "清爽明亮", "甜感", "8、9"], ["中烘", "均衡柔和 · 推荐", "果香", "9"], ["中烘", "均衡柔和 · 推荐", "甜感", "8、7、9"], ["中烘", "均衡柔和 · 推荐", "坚果香", "7"], ["中烘", "醇厚饱满", "巧克力", "7"], ["中烘", "醇厚饱满", "甜感", "8"], ["中烘", "醇厚饱满", "坚果香", "1"], ["中深烘", "醇厚饱满 · 推荐", "巧克力", "1、2"], ["中深烘", "醇厚饱满 · 推荐", "甜感", "5、2、3、6"], ["中深烘", "醇厚饱满 · 推荐", "坚果香", "6、3、4、5"], ["中深烘", "均衡柔和", "果香", "1"], ["中深烘", "均衡柔和", "甜感", "2"], ["中深烘", "均衡柔和", "坚果香", "6"], ["深烘", "醇厚饱满", "巧克力", "1、2"], ["深烘", "醇厚饱满", "甜感", "5、2、3、6"], ["深烘", "醇厚饱满", "坚果香", "6、3、4、5"]], "scale": [["总注水量", "", "按「粉量 ÷ 18」等比例缩放，如 20g 粉 → 65 × 20 ÷ 18 ≈ 72ml"], ["以流量（g）为结束条件的段", "", "同上，按粉量 ÷ 18 缩放"], ["以时间（s）为结束条件的段", "", "暂不缩放"], ["曲线适用的粉量范围（g）", "", "无"]], "press": [["没有标范围的压力段（如 1.5、3、6）能否调整", "", "不调整"], ["「6（−1）」的含义", "", "只允许向下 1 bar，即 5–6"], ["流速模式的段（如流速 2、0.1）能否调整", "", "暂不调整"]], "age": [["偏新鲜（排气强）", "", "（暂定 ≤ 7 天）", "", "（暂定取下限）"], ["最佳期", "", "（暂定 8–30 天）", "", "取标称值"], ["偏陈", "", "（暂定 > 30 天）", "", "（暂定取上限）"]], "opt": [["偏苦", "-1~2，主萃取段下限6bar", "-1", "/", "/", "/", "/", "无"], ["偏酸", "-1~2，主萃取段下限6bar", "/", "/", "/", "/", "+10%~15%", "无"], ["涩感", "-1~2，主萃取段下限6bar", "/", "/", "-0.5", "+5s", "/", "无"], ["太清淡", "+1，不超过9bar", "/", "/", "/", "/", "-10%~15%", "研磨度太粗"], ["太厚重", "-1，不低于6bar", "/", "/", "/", "/", "+10%~15%", "研磨度太细"], ["缺乏层次", "/", "/", "/", "/", "/", "+10%~15%", "无"], ["更多花香", "-1~2，主萃取段下限6bar", "", "", "", "", "-10%~15%", "无"], ["更多果味", "+1，不超过9bar", "", "", "", "", "+10%~15%", "无"], ["更多甜感", "/", "-1", "/", "/", "/", "+10%~15%", "无"], ["更少焦糊味", "/", "-1", "/", "/", "/", "-10%~15%", "研磨度太细"], ["更多巧克力感", "+1，不超过9bar", "/", "/", "/", "/", "0.1", "无"], ["更多坚果感", "/", "/", "/", "/", "+5s", "+10%~15%", "无"], ["萃取过度（偏苦涩）", "不调整", "不调整", "不调整", "不调整", "不调整", "不调整", "研磨度太细"], ["萃取不足（偏酸薄）", "不调整", "不调整", "不调整", "不调整", "不调整", "不调整", "研磨度太粗 "], ["水流不均（通道效应）", "-1~2，主萃取段下限6bar", "/", "/", "-0.5", "+5s", "/", "无"]]};
+const match=X.match;
+const apps=()=>[['用户 1024','埃塞俄比亚·清爽明亮','AI 新建',`<span class="tag ${status=='待审核'?'w':status=='已拒绝'?'r':''}">${status}</span>`,go(9,status=='待审核'?'审核':'查看')],['用户 0877','流速预浸高萃·优化','AI 优化','<span class="tag">已开放</span>','—']];
+const appTable=()=>card(table(['申请人','曲线','来源','状态','操作'],apps()));
+const used=id=>X.m.all.rows.flatMap(r=>r.slice(2)).filter(v=>(v.split('（')[0].match(/\d+/g)||[]).includes(String(id))).length;
+const act=(a,c,t)=>`<button class="s" data-act="${a}" data-id="${c.id}">${t}</button>`;
+const list=()=>{const t=ask&&curves.find(c=>c.id==ask.id);return `<div class="row" style="margin:0 0 12px">${go(2,'上传曲线')}</div>`+(t?card(`确认${ask.act=='del'?'删除':'停用'}曲线 ${t.id}“${t.name}”？${used(t.id)?`<span class="w">匹配表里有 ${used(t.id)} 处用到它，需要换成其他曲线。</span>`:''}${ask.act=='del'?'删除后无法恢复。':''}<div class="row"><button class="p" id="yes">确认</button><button id="no">取消</button></div>`):'')+`<div class="card list">${table(['编号','曲线','类型','风味风格','香气偏好','烘焙度','处理法','备注','状态','操作'],curves.map(c=>[c.id,c.name,c.type,c.style,c.aroma,c.roast,c.method,c.remark,`<span class="tag ${c.state=='已发布'?'':c.state=='已停用'?'r':'w'}">${c.state}</span>`,(c.state=='已发布'?act('off',c,'停用'):c.state=='已停用'?act('on',c,'启用'):'')+act('del',c,'删除')]))}</div>`};
+let pending=[],msg='';
+const esc=s=>String(s).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
+const tagged=c=>c.style&&c.aroma&&c.roast&&c.type;
+const sel=(id,name,o)=>`<label for="${id}">${name}</label><select id="${id}"><option value="">请选择</option>${o.split(',').map(x=>`<option>${x}</option>`).join('')}</select>`;
+const upload=()=>`<h1>上传曲线</h1><p class="sub">程序员从 App 导出曲线文件后上传，注水段参数自动读取。</p><label for="file">曲线文件（JSON）</label><input type="file" id="file" accept=".json,application/json"><div class="row"><button id="demo">用示例文件演示</button>${pending.length?'':go(1,'返回列表',0)}</div><div id="err" class="r" aria-live="polite">${msg}</div>`+(pending.length?card(table(['名称','段数','总量'],pending.map(c=>[esc(c.name),c.stages.length,(+c.water)+'ml'])))+(pending.every(tagged)?'<p class="sub">适用条件已从文件读取。</p>':'<p class="sub">文件里缺少适用条件的曲线，在这里统一选择。</p>'+sel('ty','曲线类型','恒压,变压')+sel('st','风味风格','清爽明亮,均衡柔和,醇厚饱满')+sel('ar','香气偏好','花香,果香,甜感,坚果香,巧克力')+sel('ro','烘焙度','极浅烘,浅烘,中浅烘,中烘,中深烘,深烘'))+`<div class="row"><button class="p" id="save">保存为草稿</button>${go(7,'下一步：测试与发布',0)}</div>`:'');
+function load(text){try{const a=[].concat(JSON.parse(text));const bad=a.findIndex(c=>!c||!c.name||!(c.water>0)||!Array.isArray(c.stages)||!c.stages.length||c.stages.length>8);if(bad>-1||!a.length)throw `第 ${bad+1} 条缺少名称、总量或注水段（1–8 段）`;pending=a;msg=''}catch(e){pending=[];msg=typeof e=='string'?e:'文件不是有效的 JSON'}draw()}
+document.addEventListener('change',e=>{if(e.target.id=='file'&&e.target.files[0])e.target.files[0].text().then(load)});
+const S=[
+['知识库','曲线列表',0,'知识库曲线','只有已发布的曲线参与匹配。',list],
+['知识库','上传曲线',0,'知识库曲线','',list,upload],
+['匹配','匹配表',1,'匹配规则','按烘焙度、风味风格、香气偏好命中曲线；多条时按顺序提供，重新生成时取下一条。什么都没选默认曲线 8。厌氧发酵豆不使用曲线 10。',()=>card(table(['烘焙度','风味风格','香气偏好','曲线顺序'],X.match))+go(4,'保存草稿')],
+['规则','缩放与微调',2,'缩放与微调','推荐粉量 16–20g。研磨度暂不作为调整依据。',()=>card(table(['缩放项目','原理解','咖啡师确认'],X.scale))+card(table(['压力范围','原理解','咖啡师确认'],X.press))+card(table(['养豆分档','天数','压力','首段时间 Δs','涉及曲线'],X.age))+go(5,'保存草稿')],
+['规则','优化规则',3,'优化规则','仅用于 AI 优化，可多选叠加。标“?”或待定的数值需实机验证后再发布。',()=>card(table(['选项','整体压力','末段压力','末段流速','首段流速','首段时间','总注水量','研磨度提示'],X.opt))+go(6,'保存草稿')],
+['规则','文案配置',4,'步骤文案','同一步骤可设 A/B 两版。',()=>card(table(['步骤','A 版','预估耗时'],[['槽位解析','正在分析咖啡豆特性…','<1s'],['知识库匹配','根据口味偏好设计曲线…','<1s'],['曲线生成','生成萃取参数和阶段…','2–4s']]))+go(7,'提交测试')],
+['上线','测试与发布',5,'测试与发布','草稿经测试和校验后发布，可回滚。',()=>card(table(['检查项','结果'],[['每个匹配组合都有已发布曲线','<span class="tag">通过</span>'],['试匹配与试算','<span class="tag">通过</span>'],['待确认的优化数值',wait+' 保持草稿，不随本次发布'],['实机验证记录','发布优化值前逐个标签填写']]))+(published?card('已发布。新请求使用本版本，待确认项仍为草稿。'):'')+`<div class="row"><button class="p" id="pub">发布已确认的规则</button>${go(8,'查看权限审核',0)}</div>`],
+['权限审核','申请列表',6,'编辑权限审核','权限按单条曲线申请和开放。',appTable],
+['权限审核','审核处理',6,'编辑权限审核','',appTable,()=>`<h1>审核申请</h1><p class="sub">用户 1024，AI 新建曲线</p>${card('输入：埃塞俄比亚，浅烘，水洗，18g<br>审核前可查看曲线参数和生成记录。')}${status=='待审核'?`<label for="why">拒绝原因（拒绝时必填）</label><textarea id="why" rows="3"></textarea><div id="err" class="r" aria-live="polite"></div><div class="row"><button class="p" data-set="已开放">通过并开放</button><button data-set="已拒绝">拒绝</button></div>`:card('状态：'+status+(note?'<br>原因：<span id="note"></span>':''))+`<div class="row">${go(10,'查看统计')}${go(8,'返回列表',0)}</div>`}`],
+['数据','记录与统计',7,'记录与统计','以下数字为示例。',()=>`<div class="row" style="margin:0 0 12px">${[['满意率','72%'],['生成失败率','1.8%'],['追问后补全率','64%']].map(x=>`<div class="card stat">${x[0]}<b>${x[1]}</b></div>`).join('')}</div>`+card(table(['时间','类型','命中曲线','用户行为'],[['10:29','新建','9 Extramundo','保存'],['10:41','优化','1 Leva','继续调整'],['11:05','新建','8 gentle','重新生成']]))+go(1,'回到知识库调整',0)]
+];
+const menus=[['知识库曲线',1],['匹配规则',3],['缩放与微调',4],['优化规则',5],['文案配置',6],['测试与发布',7],['权限审核',8],['记录与统计',10]];
+let cur=1,view='1';
+const $=i=>document.getElementById(i);
+function draw(){
+const [,,,title,sub,body,drawer]=S[cur-1];
+$('flow').innerHTML=drawer?go(8,'返回列表',0)+drawer():`<h1>${title}</h1><p class="sub">${sub}</p>${body()}`;
+if($('note'))$('note').textContent=note;
+}
+function open_(k){if(edit){Object.assign(X,JSON.parse(snap));edit=0}view=k;const flow=!k.startsWith('mod-');if(flow){cur=+k;ask=null;draw()}
+document.querySelectorAll('.module').forEach(m=>m.classList.toggle('is-active',m.id==(flow?'flow':k)));
+const nk={'2':'1','9':'8','10':'mod-45'}[k]||k;
+document.querySelectorAll('.nav-item').forEach(x=>{const on=x.dataset.key==nk;x.classList.toggle('is-active',on);if(on)$('crumbTitle').textContent=x.textContent.trim()});
+scrollTo(0,0)}
+function show(v){open_(v==10?'mod-45':String(v))}
+document.querySelectorAll('.nav-item').forEach(x=>x.onclick=()=>open_(x.dataset.key));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go)show(+b.dataset.go);
+if(b.id=='pub'){published=true;curves.forEach(c=>{if(c.state.includes('草稿'))c.state='已发布'});draw()}
+if(b.id=='adv'){adv=!adv;if(!adv&&isAdv(cur))show(1);else draw()}
+if(b.dataset.act){const c=curves.find(x=>x.id==b.dataset.id);if(b.dataset.act=='on'){c.state='已发布';ask=null}else ask={act:b.dataset.act,id:c.id};draw()}
+if(b.id=='no'){ask=null;draw()}
+if(b.id=='yes'){if(ask.act=='del')curves=curves.filter(c=>c.id!=ask.id);else curves.find(c=>c.id==ask.id).state='已停用';ask=null;draw()}
+if(b.id=='demo')load('[{"name":"示例曲线 A","water":70,"stages":[{},{},{}]}]');
+if(b.id=='save'){const v=id=>document.getElementById(id)?.value;if(!pending.every(tagged)&&!(v('ty')&&v('st')&&v('ar')&&v('ro'))){document.getElementById('err').textContent='请先选择适用条件';return}pending.forEach(c=>{const row={name:esc(c.name),type:esc(c.type||v('ty')),style:esc(c.style||v('st')),aroma:esc(c.aroma||v('ar')),roast:esc(c.roast||v('ro')),method:esc(c.method||'所有'),remark:esc(c.remark||'')};const old=curves.find(x=>x.name==row.name);if(old)Object.assign(old,row,{state:'新版本草稿'});else curves.push({id:nextId++,...row,state:'草稿'})});pending=[];show(1)}
+if(b.dataset.set){const why=document.getElementById('why').value.trim();if(b.dataset.set=='已拒绝'&&!why){document.getElementById('err').textContent='请先填写拒绝原因';return}status=b.dataset.set;note=status=='已拒绝'?why:'';draw()}});
+
+Object.assign(X,{"m": {"all": {"t": "三项都选", "src": 1, "fixed": 2, "head": ["烘焙度", "风味风格", "花香", "果香", "甜感", "坚果香", "巧克力"], "rows": [["极浅烘", "清爽明亮", "10（美式/直饮用 11）", "10（美式/直饮用 11）", "9", "—", "—"], ["浅烘", "清爽明亮", "10（美式/直饮用 11）", "10（美式/直饮用 11）", "9", "—", "—"], ["浅烘", "均衡柔和", "—", "9", "8", "8", "—"], ["中浅烘", "清爽明亮", "10、11", "9、10、11", "8、9", "—", "—"], ["中浅烘", "均衡柔和", "—", "9", "8、9", "8", "—"], ["中烘", "均衡柔和", "—", "9", "8、7、9", "7", "—"], ["中烘", "醇厚饱满", "—", "—", "8", "1", "7"], ["中深烘", "均衡柔和", "—", "1", "2", "6", "—"], ["中深烘", "醇厚饱满", "—", "—", "5、2、3、6", "6、3、4、5", "1、2"], ["深烘", "醇厚饱满", "—", "—", "5、2、3、6", "6、3、4、5", "1、2"]]}, "rf": {"t": "烘焙度 + 风味", "src": 1, "fixed": 1, "head": ["烘焙度", "清爽明亮", "均衡柔和", "醇厚饱满"], "rows": [["极浅烘", "9、10、11", "—", "—"], ["浅烘", "9、10、11", "8、9", "—"], ["中浅烘", "8、9、10、11", "8、9", "—"], ["中烘", "—", "8、7、9", "7、1、8"], ["中深烘", "—", "1、2、6", "1、2、3、5、6、4"], ["深烘", "—", "—", "1、2、3、5、6、4"]]}, "ra": {"t": "烘焙度 + 香气", "src": 0, "fixed": 1, "head": ["烘焙度", "花香", "果香", "甜感", "坚果香", "巧克力"], "rows": [["极浅烘", "10", "10", "9", "—", "—"], ["浅烘", "10", "10、9", "9、8", "8", "—"], ["中浅烘", "10、11", "9、10、11", "8、9", "8", "—"], ["中烘", "—", "9", "8、7、9", "7、1", "7"], ["中深烘", "—", "1", "5、2、3、6", "6、3、4、5", "1、2"], ["深烘", "—", "—", "5、2、3、6", "6、3、4、5", "1、2"]]}, "fa": {"t": "风味 + 香气", "src": 0, "fixed": 1, "head": ["风味风格", "花香", "果香", "甜感", "坚果香", "巧克力"], "rows": [["清爽明亮", "10、11", "10、9、11", "9、8", "—", "—"], ["均衡柔和", "—", "9、1", "8、9、7、2", "8、7、6", "—"], ["醇厚饱满", "—", "—", "8、5、2、3、6", "1、6、3、4、5", "7、1、2"]]}, "r": {"t": "只选烘焙度", "src": 1, "fixed": 1, "head": ["烘焙度", "曲线顺序"], "rows": [["极浅烘", "9、10、11"], ["浅烘", "8、9、10、11"], ["中浅烘", "8、9、10、11"], ["中烘", "8、7、9、1"], ["中深烘", "1、2、3、5、6、4"], ["深烘", "1、2、3、5、6、4"]]}, "f": {"t": "只选风味", "src": 0, "fixed": 1, "head": ["风味风格", "曲线顺序"], "rows": [["清爽明亮", "9、10、11、8"], ["均衡柔和", "8、9、7、1、2、6"], ["醇厚饱满", "7、1、8、2、3、5、6、4"]]}, "a": {"t": "只选香气", "src": 0, "fixed": 1, "head": ["香气偏好", "曲线顺序"], "rows": [["花香", "10、11"], ["果香", "10、9、11、1"], ["甜感", "9、8、7、5、2、3、6"], ["坚果香", "8、7、1、6、3、4、5"], ["巧克力", "7、1、2"]]}, "none": {"t": "都没选", "src": 1, "fixed": 1, "head": ["情况", "曲线顺序"], "rows": [["什么都没选", "8"]]}}, "scale": [["总注水量", "", "按「粉量 ÷ 18」等比例缩放，如 20g 粉 → 65 × 20 ÷ 18 ≈ 72ml"], ["以流量（g）为结束条件的段", "", "同上，按粉量 ÷ 18 缩放"], ["以时间（s）为结束条件的段", "", "暂不缩放"], ["曲线适用的粉量范围（g）", "", "无"]], "press": [["没有标范围的压力段（如 1.5、3、6）能否调整", "", "不调整"], ["「6（−1）」的含义", "", "只允许向下 1 bar，即 5–6"], ["流速模式的段（如流速 2、0.1）能否调整", "", "暂不调整"]], "age": [["偏新鲜（排气强）", "", "（暂定 ≤ 7 天）", "", "（暂定取下限）"], ["最佳期", "", "（暂定 8–30 天）", "", "取标称值"], ["偏陈", "", "（暂定 > 30 天）", "", "（暂定取上限）"]], "opt": [["偏苦", "-1~2，主萃取段下限6bar", "-1", "/", "/", "/", "/", "无"], ["偏酸", "-1~2，主萃取段下限6bar", "/", "/", "/", "/", "+10%~15%", "无"], ["涩感", "-1~2，主萃取段下限6bar", "/", "/", "-0.5", "+5s", "/", "无"], ["太清淡", "+1，不超过9bar", "/", "/", "/", "/", "-10%~15%", "研磨度太粗"], ["太厚重", "-1，不低于6bar", "/", "/", "/", "/", "+10%~15%", "研磨度太细"], ["缺乏层次", "/", "/", "/", "/", "/", "+10%~15%", "无"], ["更多花香", "-1~2，主萃取段下限6bar", "", "", "", "", "-10%~15%", "无"], ["更多果味", "+1，不超过9bar", "", "", "", "", "+10%~15%", "无"], ["更多甜感", "/", "-1", "/", "/", "/", "+10%~15%", "无"], ["更少焦糊味", "/", "-1", "/", "/", "/", "-10%~15%", "研磨度太细"], ["更多巧克力感", "+1，不超过9bar", "/", "/", "/", "/", "0.1", "无"], ["更多坚果感", "/", "/", "/", "/", "+5s", "+10%~15%", "无"], ["萃取过度（偏苦涩）", "不调整", "不调整", "不调整", "不调整", "不调整", "不调整", "研磨度太细"], ["萃取不足（偏酸薄）", "不调整", "不调整", "不调整", "不调整", "不调整", "不调整", "研磨度太粗 "], ["水流不均（通道效应）", "-1~2，主萃取段下限6bar", "/", "/", "-0.5", "+5s", "/", "无"]], "copy": [["槽位解析", "正在分析咖啡豆特性…", "", "<1s"], ["知识库匹配", "根据口味偏好设计曲线…", "", "<1s"], ["曲线生成", "生成萃取参数和阶段…", "", "2–4s"]]});
+let edit=0,snap='',tab='all';const dirty={};
+const cell=(v,path)=>edit==cur?`<input class="ed" data-p="${path}" value="${esc(v)}" aria-label="编辑">`:esc(v||'—');
+const tb=(head,rs,fixed,path)=>card(table(head,rs.map((r,i)=>r.map((v,j)=>j<fixed||v==='—'&&path[0]=='m'?esc(v):cell(v,`${path}.${i}.${j}`)))));
+const bar=()=>`<div class="row" style="margin-bottom:12px">${edit==cur?'<button class="p" data-ed="save">保存草稿</button><button data-ed="cancel">取消</button>':'<button class="p" data-ed="edit">编辑</button>'}${dirty[cur]&&edit!=cur?'<span class="tag w">已保存草稿，未发布</span>':''}</div>`;
+S[2][5]=()=>{const c=X.m[tab];return `<div class="row" style="margin-bottom:12px">${Object.entries(X.m).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?'p':''}">${v.t}</button>`).join('')}</div>`+bar()+`<p>${c.src?'<span class="tag">来自底层逻辑表</span>':'<span class="tag w">系统推导，待咖啡师确认</span> 底层逻辑表没有写这种情况，这里先合并相关组合里的曲线。'}</p>`+tb(c.head,c.rows,c.fixed,`m.${tab}.rows`)};
+S[2][4]='先看用户选了哪几项，再查对应的表。格内多条曲线按顺序提供，重新生成时取下一条。厌氧发酵豆不使用曲线 10。“—”表示没有这个组合。';
+S[3][5]=()=>bar()+tb(['缩放项目','当前理解','咖啡师确认'],X.scale,1,'scale')+tb(['压力范围','当前理解','咖啡师确认'],X.press,1,'press')+tb(['养豆分档','天数','压力','首段时间 Δs','涉及曲线'],X.age,1,'age');
+S[4][5]=()=>bar()+tb(['选项','整体压力','末段压力','末段流速','首段流速','首段时间','总注水量','研磨度提示'],X.opt,1,'opt');
+S[5][5]=()=>bar()+tb(['步骤','A 版','B 版','预估耗时'],X.copy,1,'copy');
+document.addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;const k=p.split('.'),last=k.pop();k.reduce((o,x)=>o[x],X)[last]=e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.tab){tab=b.dataset.tab;draw()}
+const a=b.dataset.ed;if(!a)return;
+if(a=='edit'){edit=cur;snap=JSON.stringify(X)}else{if(a=='cancel')Object.assign(X,JSON.parse(snap));else dirty[cur]=true;edit=0}draw()});
+S[9][5]=()=>card(table(['时间','流程','命中曲线','用户行为','记为'],[['10:29','新建','9','保存曲线','满意'],['10:41','优化','1','继续调整','不满意；偏苦：未改善'],['11:05','新建','8','重新生成','不满意'],['11:20','优化','9','覆盖原曲线','满意；缺乏层次：已改善'],['11:32','新建','10','未保存退出','不计入']]));
+
+X.age=[["偏新鲜（排气强）", "（暂定 ≤ 7 天）", "（暂定取下限）", "3", "1、2、6"], ["最佳期", "（暂定 8–30 天）", "取标称值", "0", "但注水量不变"], ["偏陈", "（暂定 > 30 天）", "（暂定取上限）", "-3", ""]];
+Object.values(X.m).forEach(c=>c.rows.forEach(r=>r.forEach((v,j)=>{if(j>=c.fixed)r[j]=v==='—'?'':v.split('（')[0]})));
+const ids=v=>v.split('、').filter(Boolean);
+const pick=(v,p)=>{if(edit!=cur)return ids(v).join('、')||'—';const s=ids(v);
+return s.map((x,i)=>`<button class="s" data-rm="${p}" data-i="${i}" aria-label="移除曲线 ${x}">${x} ×</button>`).join('')+`<select class="pk" data-add="${p}" aria-label="添加曲线"><option value="">添加</option>${curves.filter(c=>c.state=='已发布'&&!s.includes(String(c.id))).map(c=>`<option value="${c.id}">${c.id} · ${c.name}</option>`).join('')}</select>`};
+const setM=(p,fn)=>{const k=p.split('.'),last=k.pop(),o=k.reduce((o,x)=>o[x],X);o[last]=fn(ids(o[last])).join('、');const x=document.querySelector('#flow .scroll').scrollLeft;draw();document.querySelector('#flow .scroll').scrollLeft=x};
+document.addEventListener('change',e=>{const p=e.target.dataset.add;if(p&&e.target.value)setM(p,a=>[...a,e.target.value])});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)setM(b.dataset.rm,a=>a.filter((_,i)=>i!=b.dataset.i))});
+S[2][5]=()=>{const c=X.m[tab];return `<div class="row" style="margin-bottom:12px">${Object.entries(X.m).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?'p':''}">${v.t}</button>`).join('')}</div>`+bar()+card(table(c.head,c.rows.map((r,i)=>r.map((v,j)=>j<c.fixed?v:pick(v,`m.${tab}.rows.${i}.${j}`)))))};
+S[2][4]='先选场景，再配置曲线。多条曲线按添加顺序提供，重新生成时取下一条。仅命中曲线 10 且用户选美式 / 直饮时改用 11；厌氧发酵豆不使用曲线 10。';
+const li=a=>`<ul style="margin:6px 0 0;padding-left:18px">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+S[3][4]='缩放和压力规则固定生效，养豆分档可以编辑。';
+S[3][5]=()=>card('<b>缩放规则</b>'+li(['总注水量按“粉量 ÷ 18”缩放（ml）。','以流量（g）或时间（s）为结束条件的段，同样按“粉量 ÷ 18”缩放，最终注水量同步缩放。','推荐粉量 16–20g。']))+card('<b>压力与微调规则</b>'+li(['没有标范围的压力段不调整。','“6（−1）”只允许向下 1 bar，即 5–6 bar。','流速模式段及未标“±”的值暂不调整。','研磨度暂不作为曲线调整依据。']))+'<h3>养豆分档</h3>'+bar()+tb(['分档','养豆天数范围','压力取值（初步）','第 1 段时间 Δ(s)','涉及曲线'],X.age,1,'age');
+
+curves.forEach(c=>c.type=[4,8].includes(c.id)?'恒压':'变压');
+X.special={ana:'10',fall:'9',milk:'11',ame:'11'};
+const T={ro:'',fl:'',ar:'',type:'',ana:'否',drink:'未选'};
+const AR=['花香','果香','甜感','坚果香','巧克力'],FL=['清爽明亮','均衡柔和','醇厚饱满'],RO=['极浅烘','浅烘','中浅烘','中烘','中深烘','深烘'];
+function trial(){const {ro,fl,ar}=T,k=ro&&fl&&ar?'all':ro&&fl?'rf':ro&&ar?'ra':fl&&ar?'fa':ro?'r':fl?'f':ar?'a':'none',m=X.m[k].rows;
+let v=k=='all'?(m.find(r=>r[0]==ro&&r[1]==fl)||[])[2+AR.indexOf(ar)]:k=='rf'?m.find(r=>r[0]==ro)[1+FL.indexOf(fl)]:k=='ra'?m.find(r=>r[0]==ro)[1+AR.indexOf(ar)]:k=='fa'?m.find(r=>r[0]==fl)[1+AR.indexOf(ar)]:k=='none'?m[0][1]:m.find(r=>r[0]==(ro||fl||ar))[1];
+let s=ids(v||''),sp=X.special;const get=i=>curves.find(c=>c.id==i);
+if(T.drink=='美式/直饮'&&s.join()=='10')s=ids(sp.ame);
+if(T.drink=='奶咖')s=s.filter(i=>!ids(sp.milk).includes(i));
+if(T.ana=='是')s=s.filter(i=>!ids(sp.ana).includes(i));
+const ok=i=>get(i)&&get(i).state=='已发布'&&(!T.type||get(i).type==T.type);s=s.filter(ok);
+if(!s.length)s=ids(T.ana=='是'?sp.fall:'8').filter(ok);
+return `查表场景：${X.m[k].t}。推荐顺序：<b>${s.map(i=>i+' '+get(i).name).join(' → ')||'没有可用曲线，需提示用户修改条件'}</b>`}
+const opts=(k,n,o)=>`<div><label for="t_${k}">${n}</label><select id="t_${k}" data-t="${k}">${o.map(x=>`<option value="${x}" ${T[k]==x?'selected':''}>${x||'不选'}</option>`).join('')}</select></div>`;
+const base2=S[2][5];
+S[2][5]=()=>base2()+card('<b>特殊规则</b>'+table(['规则','曲线'],[['厌氧发酵豆排除','ana'],['厌氧排除后无可选时兜底','fall'],['选奶咖时排除','milk'],['仅命中 10 且选美式 / 直饮时改用','ame']].map(([n,k])=>[n,pick(X.special[k],'special.'+k)]))+'<p>用户指定恒压或变压时，只保留该类型曲线。类型在知识库曲线中维护。</p>')+card('<b>试匹配</b><div class="row">'+opts('ro','烘焙度',['',...RO])+opts('fl','风味风格',['',...FL])+opts('ar','香气偏好',['',...AR])+opts('type','曲线类型',['','恒压','变压'])+opts('ana','厌氧发酵',['否','是'])+opts('drink','饮品',['未选','奶咖','美式/直饮'])+`</div><p>${trial()}</p>`);
+document.addEventListener('change',e=>{const k=e.target.dataset.t;if(k){T[k]=e.target.value;draw()}if(e.target.id=='roleSelect'&&view=='7')draw()});
+const copy=o=>JSON.parse(JSON.stringify(o));
+const R=[{v:'r1',note:'初始版本',X:copy(X),curves:copy(curves)}],V={};let ask2='';
+const changed=()=>X.opt.filter((r,i)=>JSON.stringify(r)!=JSON.stringify(R.at(-1).X.opt[i])).map(r=>r[0]);
+S[6][3]='测试与发布';S[6][4]='检查通过后由管理员发布到 PROD，可回滚到任一历史版本。';
+S[6][5]=()=>{const cells=Object.values(X.m).flatMap(c=>c.rows.flatMap(r=>r.slice(c.fixed)));
+const bad=[...new Set(cells.concat(Object.values(X.special)).flatMap(ids))].filter(i=>!curves.some(c=>c.id==i&&c.state!='已停用'));
+const empty=cells.filter(v=>!v).length,un=changed().filter(t=>!V[t]),admin=document.getElementById('roleSelect').value=='管理员';
+const tag=(ok,t)=>`<span class="tag ${ok?'':'w'}">${t}</span>`;
+return card(table(['检查项','结果'],[['引用的曲线可用',bad.length?tag(0,'阻止发布：曲线 '+bad.join('、')+' 已停用或删除'):tag(1,'通过')],['匹配表空单元格',tag(!empty,empty?empty+' 个，请发布时确认':'无')],['修改过的优化标签已实机验证',tag(!un.length,un.length?un.join('、')+' 未验证，保持草稿':'通过')]]))
++(changed().length?card('<b>实机验证记录</b>'+table(['标签','状态'],changed().map(t=>[t,V[t]?tag(1,'符合预期'):`<button class="s" data-ver="${t}">记录为符合预期</button>`]))):'')
++(ask2?card(`确认${ask2=='pub'?'发布当前草稿'+(empty?`（含 ${empty} 个空单元格）`:''):'回滚到 '+ask2+'？未发布的草稿会被覆盖'}<div class="row"><button class="p" data-go2="yes">确认</button><button data-go2="no">取消</button></div>`):'')
++`<div class="row" style="margin-bottom:14px"><button class="p" data-go2="pub" ${admin&&!bad.length?'':'disabled style="opacity:.4"'}>发布到 PROD</button>${admin?'':'仅管理员可发布和回滚（左下角切换身份）'}</div>`
++card('<b>版本记录</b>'+table(['版本','说明','操作'],[...R].reverse().map(r=>[r.v,r.note,r==R.at(-1)?tag(1,'线上版本'):admin?`<button class="s" data-go2="${r.v}">回滚</button>`:'—'])))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.ver){V[b.dataset.ver]=true;draw()}
+const a=b.dataset.go2;if(!a)return;
+if(a=='no')ask2='';else if(a!='yes')ask2=a;else{const v='r'+(R.length+1);
+if(ask2=='pub'){curves.forEach(c=>{if(c.state.includes('草稿'))c.state='已发布'});const s=copy(X),un=changed().filter(t=>!V[t]);s.opt=s.opt.map((r,i)=>un.includes(r[0])?copy(R.at(-1).X.opt[i]):r);R.push({v,note:'发布',X:s,curves:copy(curves)});for(const k in dirty)delete dirty[k];if(un.length)dirty[4]=true;for(const k in V)delete V[k]}
+else{const r=R.find(r=>r.v==ask2);Object.assign(X,copy(r.X));curves=copy(r.curves);R.push({v,note:'回滚到 '+r.v,X:copy(r.X),curves:copy(r.curves)});for(const k in dirty)delete dirty[k]}ask2=''}draw()});
+$('flowStats').innerHTML='<h3>生成记录（示例数据）</h3>'+S[9][5]().replace(/<button.*?<\/button>/,'');
+open_('1');</script></body></html>
